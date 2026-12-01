@@ -18,7 +18,7 @@ class GetAdminUsersWithProvidersResponse200:
     """
     Attributes:
         users (list[AdminUserWithProviders]):
-        total (int): Total number of active accounts matching the search
+        total (int): Total number of active accounts matching the search and filters
     """
 
     users: list[AdminUserWithProviders]

@@ -21,6 +21,7 @@ def _get_kwargs(
     offset: int | Unset = 0,
     search: str | Unset = UNSET,
     kind: str | Unset = UNSET,
+    campaign: str | Unset = UNSET,
     status: ListAdminEmailsStatus | Unset = UNSET,
     days: int | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -34,6 +35,8 @@ def _get_kwargs(
     params["search"] = search
 
     params["kind"] = kind
+
+    params["campaign"] = campaign
 
     json_status: str | Unset = UNSET
     if not isinstance(status, Unset):
@@ -111,6 +114,7 @@ def sync_detailed(
     offset: int | Unset = 0,
     search: str | Unset = UNSET,
     kind: str | Unset = UNSET,
+    campaign: str | Unset = UNSET,
     status: ListAdminEmailsStatus | Unset = UNSET,
     days: int | Unset = UNSET,
 ) -> Response[Error400 | Error401 | Error403 | Error429 | Error500 | ListAdminEmailsResponse200]:
@@ -124,6 +128,7 @@ def sync_detailed(
         offset (int | Unset):  Default: 0.
         search (str | Unset):
         kind (str | Unset):
+        campaign (str | Unset):
         status (ListAdminEmailsStatus | Unset):
         days (int | Unset):
 
@@ -140,6 +145,7 @@ def sync_detailed(
         offset=offset,
         search=search,
         kind=kind,
+        campaign=campaign,
         status=status,
         days=days,
     )
@@ -158,6 +164,7 @@ def sync(
     offset: int | Unset = 0,
     search: str | Unset = UNSET,
     kind: str | Unset = UNSET,
+    campaign: str | Unset = UNSET,
     status: ListAdminEmailsStatus | Unset = UNSET,
     days: int | Unset = UNSET,
 ) -> Error400 | Error401 | Error403 | Error429 | Error500 | ListAdminEmailsResponse200 | None:
@@ -171,6 +178,7 @@ def sync(
         offset (int | Unset):  Default: 0.
         search (str | Unset):
         kind (str | Unset):
+        campaign (str | Unset):
         status (ListAdminEmailsStatus | Unset):
         days (int | Unset):
 
@@ -188,6 +196,7 @@ def sync(
         offset=offset,
         search=search,
         kind=kind,
+        campaign=campaign,
         status=status,
         days=days,
     ).parsed
@@ -200,6 +209,7 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     search: str | Unset = UNSET,
     kind: str | Unset = UNSET,
+    campaign: str | Unset = UNSET,
     status: ListAdminEmailsStatus | Unset = UNSET,
     days: int | Unset = UNSET,
 ) -> Response[Error400 | Error401 | Error403 | Error429 | Error500 | ListAdminEmailsResponse200]:
@@ -213,6 +223,7 @@ async def asyncio_detailed(
         offset (int | Unset):  Default: 0.
         search (str | Unset):
         kind (str | Unset):
+        campaign (str | Unset):
         status (ListAdminEmailsStatus | Unset):
         days (int | Unset):
 
@@ -229,6 +240,7 @@ async def asyncio_detailed(
         offset=offset,
         search=search,
         kind=kind,
+        campaign=campaign,
         status=status,
         days=days,
     )
@@ -245,6 +257,7 @@ async def asyncio(
     offset: int | Unset = 0,
     search: str | Unset = UNSET,
     kind: str | Unset = UNSET,
+    campaign: str | Unset = UNSET,
     status: ListAdminEmailsStatus | Unset = UNSET,
     days: int | Unset = UNSET,
 ) -> Error400 | Error401 | Error403 | Error429 | Error500 | ListAdminEmailsResponse200 | None:
@@ -258,6 +271,7 @@ async def asyncio(
         offset (int | Unset):  Default: 0.
         search (str | Unset):
         kind (str | Unset):
+        campaign (str | Unset):
         status (ListAdminEmailsStatus | Unset):
         days (int | Unset):
 
@@ -276,6 +290,7 @@ async def asyncio(
             offset=offset,
             search=search,
             kind=kind,
+            campaign=campaign,
             status=status,
             days=days,
         )

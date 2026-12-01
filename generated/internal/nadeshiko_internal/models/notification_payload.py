@@ -11,13 +11,6 @@ T = TypeVar("T", bound="NotificationPayload")
 
 @_attrs_define
 class NotificationPayload:
-    """What the site needs to draw the entry. Word kinds carry `words`, a list of
-    `{ query, matchMode, titles, sentences | newSentences }` (the site builds the
-    link from the query and match mode); `request-update` carries
-    `{ status, title, path }`.
-
-    """
-
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

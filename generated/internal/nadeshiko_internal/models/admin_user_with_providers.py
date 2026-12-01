@@ -26,6 +26,10 @@ class AdminUserWithProviders:
         email_verified (bool): Whether the account's email address has been verified.
         banned (bool): Whether the account is currently banned.
         ban_reason (None | str): Reason recorded when the account was banned, if any.
+        ban_expires (datetime.datetime | None): When a temporary ban ends; null for a permanent ban or no ban.
+        last_seen_at (datetime.datetime | None): Last time the account was seen on the site.
+        quota_override (int | None): Per-account API quota override, when set.
+        is_patron (bool): Whether a linked Patreon membership is active and paying.
         created_at (datetime.datetime): When the account was created. Example: 2024-03-15T10:00:00.000Z.
         updated_at (datetime.datetime): When the account was last modified. Example: 2024-03-15T10:00:00.000Z.
         providers (list[str]): Linked authentication providers (empty when the account has none).
@@ -38,6 +42,10 @@ class AdminUserWithProviders:
     email_verified: bool
     banned: bool
     ban_reason: None | str
+    ban_expires: datetime.datetime | None
+    last_seen_at: datetime.datetime | None
+    quota_override: int | None
+    is_patron: bool
     created_at: datetime.datetime
     updated_at: datetime.datetime
     providers: list[str]
@@ -59,6 +67,23 @@ class AdminUserWithProviders:
         ban_reason: None | str
         ban_reason = self.ban_reason
 
+        ban_expires: None | str
+        if isinstance(self.ban_expires, datetime.datetime):
+            ban_expires = self.ban_expires.isoformat()
+        else:
+            ban_expires = self.ban_expires
+
+        last_seen_at: None | str
+        if isinstance(self.last_seen_at, datetime.datetime):
+            last_seen_at = self.last_seen_at.isoformat()
+        else:
+            last_seen_at = self.last_seen_at
+
+        quota_override: int | None
+        quota_override = self.quota_override
+
+        is_patron = self.is_patron
+
         created_at = self.created_at.isoformat()
 
         updated_at = self.updated_at.isoformat()
@@ -76,6 +101,10 @@ class AdminUserWithProviders:
                 "emailVerified": email_verified,
                 "banned": banned,
                 "banReason": ban_reason,
+                "banExpires": ban_expires,
+                "lastSeenAt": last_seen_at,
+                "quotaOverride": quota_override,
+                "isPatron": is_patron,
                 "createdAt": created_at,
                 "updatedAt": updated_at,
                 "providers": providers,
@@ -106,6 +135,45 @@ class AdminUserWithProviders:
 
         ban_reason = _parse_ban_reason(_src.pop("banReason"))
 
+        def _parse_ban_expires(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ban_expires_type_0 = datetime.datetime.fromisoformat(data)
+
+                return ban_expires_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        ban_expires = _parse_ban_expires(_src.pop("banExpires"))
+
+        def _parse_last_seen_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_seen_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return last_seen_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        last_seen_at = _parse_last_seen_at(_src.pop("lastSeenAt"))
+
+        def _parse_quota_override(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        quota_override = _parse_quota_override(_src.pop("quotaOverride"))
+
+        is_patron = _src.pop("isPatron")
+
         created_at = datetime.datetime.fromisoformat(_src.pop("createdAt"))
 
         updated_at = datetime.datetime.fromisoformat(_src.pop("updatedAt"))
@@ -120,6 +188,10 @@ class AdminUserWithProviders:
             email_verified=email_verified,
             banned=banned,
             ban_reason=ban_reason,
+            ban_expires=ban_expires,
+            last_seen_at=last_seen_at,
+            quota_override=quota_override,
+            is_patron=is_patron,
             created_at=created_at,
             updated_at=updated_at,
             providers=providers,

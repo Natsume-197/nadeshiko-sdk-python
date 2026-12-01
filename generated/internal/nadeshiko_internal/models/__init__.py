@@ -6,6 +6,10 @@ from .activity_type import ActivityType
 from .add_excluded_media_body import AddExcludedMediaBody
 from .add_favorite_media_body import AddFavoriteMediaBody
 from .add_segment_to_collection_request import AddSegmentToCollectionRequest
+from .admin_api_usage_row import AdminApiUsageRow
+from .admin_api_usage_row_quota_source import AdminApiUsageRowQuotaSource
+from .admin_audit_entry import AdminAuditEntry
+from .admin_audit_entry_details import AdminAuditEntryDetails
 from .admin_content_request import AdminContentRequest
 from .admin_content_request_external_source_type_1 import AdminContentRequestExternalSourceType1
 from .admin_content_request_external_source_type_2_type_1 import (
@@ -21,15 +25,31 @@ from .admin_content_request_possible_duplicate_of_type_0_status import (
     AdminContentRequestPossibleDuplicateOfType0Status,
 )
 from .admin_content_request_requester_type_0 import AdminContentRequestRequesterType0
+from .admin_dictionaries_overview import AdminDictionariesOverview
+from .admin_dictionaries_overview_artifacts import AdminDictionariesOverviewArtifacts
+from .admin_dictionaries_overview_problems_item import AdminDictionariesOverviewProblemsItem
+from .admin_dictionaries_overview_problems_item_accounts_item import (
+    AdminDictionariesOverviewProblemsItemAccountsItem,
+)
+from .admin_dictionaries_overview_problems_item_status import (
+    AdminDictionariesOverviewProblemsItemStatus,
+)
+from .admin_dictionaries_overview_top_accounts_item import AdminDictionariesOverviewTopAccountsItem
+from .admin_email_broadcast import AdminEmailBroadcast
+from .admin_email_broadcast_audience import AdminEmailBroadcastAudience
+from .admin_email_broadcast_audience_params import AdminEmailBroadcastAudienceParams
+from .admin_email_broadcast_status import AdminEmailBroadcastStatus
 from .admin_email_event import AdminEmailEvent
 from .admin_email_send import AdminEmailSend
 from .admin_email_send_source import AdminEmailSendSource
 from .admin_email_send_status import AdminEmailSendStatus
 from .admin_email_suppression import AdminEmailSuppression
 from .admin_email_suppression_cause import AdminEmailSuppressionCause
+from .admin_feedback import AdminFeedback
 from .admin_overview import AdminOverview
 from .admin_overview_announcement import AdminOverviewAnnouncement
 from .admin_overview_emails import AdminOverviewEmails
+from .admin_overview_feedback import AdminOverviewFeedback
 from .admin_overview_reports import AdminOverviewReports
 from .admin_overview_requests import AdminOverviewRequests
 from .admin_overview_users import AdminOverviewUsers
@@ -48,6 +68,11 @@ from .admin_patreon_overview_tiers_item import AdminPatreonOverviewTiersItem
 from .admin_report_group import AdminReportGroup
 from .admin_report_group_item import AdminReportGroupItem
 from .admin_report_list_response import AdminReportListResponse
+from .admin_user_detail import AdminUserDetail
+from .admin_user_detail_counts import AdminUserDetailCounts
+from .admin_user_detail_patreon_type_0 import AdminUserDetailPatreonType0
+from .admin_user_detail_trackers_item import AdminUserDetailTrackersItem
+from .admin_user_session import AdminUserSession
 from .admin_user_with_providers import AdminUserWithProviders
 from .admin_user_with_providers_role import AdminUserWithProvidersRole
 from .affected_count_response import AffectedCountResponse
@@ -84,6 +109,11 @@ from .covered_words_response import CoveredWordsResponse
 from .covered_words_response_tier_stats import CoveredWordsResponseTierStats
 from .covered_words_update_request import CoveredWordsUpdateRequest
 from .covered_words_update_response import CoveredWordsUpdateResponse
+from .create_admin_email_broadcast_body import CreateAdminEmailBroadcastBody
+from .create_admin_email_broadcast_body_audience import CreateAdminEmailBroadcastBodyAudience
+from .create_admin_email_broadcast_body_audience_params import (
+    CreateAdminEmailBroadcastBodyAudienceParams,
+)
 from .create_content_request_body import CreateContentRequestBody
 from .create_content_request_response_200 import CreateContentRequestResponse200
 from .create_content_request_response_200_outcome import CreateContentRequestResponse200Outcome
@@ -204,11 +234,23 @@ from .error_503 import Error503
 from .error_503_code import Error503Code
 from .error_503_errors import Error503Errors
 from .error_503_status import Error503Status
+from .estimate_admin_email_broadcast_body import EstimateAdminEmailBroadcastBody
+from .estimate_admin_email_broadcast_body_audience import EstimateAdminEmailBroadcastBodyAudience
+from .estimate_admin_email_broadcast_body_audience_params import (
+    EstimateAdminEmailBroadcastBodyAudienceParams,
+)
+from .estimate_admin_email_broadcast_response_200 import EstimateAdminEmailBroadcastResponse200
 from .external_id import ExternalId
 from .feedback_form_token import FeedbackFormToken
 from .feedback_receipt import FeedbackReceipt
+from .get_admin_api_usage_response_200 import GetAdminApiUsageResponse200
 from .get_admin_email_response_200 import GetAdminEmailResponse200
+from .get_admin_users_with_providers_order import GetAdminUsersWithProvidersOrder
 from .get_admin_users_with_providers_response_200 import GetAdminUsersWithProvidersResponse200
+from .get_admin_users_with_providers_role import GetAdminUsersWithProvidersRole
+from .get_admin_users_with_providers_segment import GetAdminUsersWithProvidersSegment
+from .get_admin_users_with_providers_sort import GetAdminUsersWithProvidersSort
+from .get_admin_users_with_providers_status import GetAdminUsersWithProvidersStatus
 from .get_content_request_allowance_response_200 import GetContentRequestAllowanceResponse200
 from .get_content_request_allowance_response_200_boosts import (
     GetContentRequestAllowanceResponse200Boosts,
@@ -239,13 +281,60 @@ from .identify_dictionary_word_locale import IdentifyDictionaryWordLocale
 from .identify_dictionary_word_response_200 import IdentifyDictionaryWordResponse200
 from .include_expansion import IncludeExpansion
 from .lift_admin_email_suppression_body import LiftAdminEmailSuppressionBody
+from .list_admin_audit_log_response_200 import ListAdminAuditLogResponse200
 from .list_admin_content_requests_category import ListAdminContentRequestsCategory
 from .list_admin_content_requests_response_200 import ListAdminContentRequestsResponse200
 from .list_admin_content_requests_status import ListAdminContentRequestsStatus
+from .list_admin_email_broadcasts_response_200 import ListAdminEmailBroadcastsResponse200
 from .list_admin_email_suppressions_response_200 import ListAdminEmailSuppressionsResponse200
 from .list_admin_emails_response_200 import ListAdminEmailsResponse200
 from .list_admin_emails_response_200_last_24h import ListAdminEmailsResponse200Last24H
 from .list_admin_emails_status import ListAdminEmailsStatus
+from .list_admin_feedback_response_200 import ListAdminFeedbackResponse200
+from .list_admin_feedback_status import ListAdminFeedbackStatus
+from .list_admin_notification_broadcasts_response_200 import (
+    ListAdminNotificationBroadcastsResponse200,
+)
+from .list_admin_notification_broadcasts_response_200_items_item import (
+    ListAdminNotificationBroadcastsResponse200ItemsItem,
+)
+from .list_admin_notification_broadcasts_response_200_items_item_audience import (
+    ListAdminNotificationBroadcastsResponse200ItemsItemAudience,
+)
+from .list_admin_notification_broadcasts_response_200_items_item_kind import (
+    ListAdminNotificationBroadcastsResponse200ItemsItemKind,
+)
+from .list_admin_notification_broadcasts_response_200_items_item_status import (
+    ListAdminNotificationBroadcastsResponse200ItemsItemStatus,
+)
+from .list_admin_notification_settings_response_200 import ListAdminNotificationSettingsResponse200
+from .list_admin_notification_settings_response_200_items_item import (
+    ListAdminNotificationSettingsResponse200ItemsItem,
+)
+from .list_admin_notification_settings_response_200_items_item_area import (
+    ListAdminNotificationSettingsResponse200ItemsItemArea,
+)
+from .list_admin_notification_settings_response_200_items_item_channels import (
+    ListAdminNotificationSettingsResponse200ItemsItemChannels,
+)
+from .list_admin_notification_settings_response_200_items_item_default_params import (
+    ListAdminNotificationSettingsResponse200ItemsItemDefaultParams,
+)
+from .list_admin_notification_settings_response_200_items_item_param_fields_item import (
+    ListAdminNotificationSettingsResponse200ItemsItemParamFieldsItem,
+)
+from .list_admin_notification_settings_response_200_items_item_param_fields_item_type import (
+    ListAdminNotificationSettingsResponse200ItemsItemParamFieldsItemType,
+)
+from .list_admin_notification_settings_response_200_items_item_params import (
+    ListAdminNotificationSettingsResponse200ItemsItemParams,
+)
+from .list_admin_notification_settings_response_200_items_item_stats_7d import (
+    ListAdminNotificationSettingsResponse200ItemsItemStats7D,
+)
+from .list_admin_notification_settings_response_200_items_item_trigger import (
+    ListAdminNotificationSettingsResponse200ItemsItemTrigger,
+)
 from .list_content_requests_category import ListContentRequestsCategory
 from .list_content_requests_response_200 import ListContentRequestsResponse200
 from .list_content_requests_sort import ListContentRequestsSort
@@ -297,6 +386,8 @@ from .notification import Notification
 from .notification_kind import NotificationKind
 from .notification_payload import NotificationPayload
 from .patreon_connection import PatreonConnection
+from .preview_admin_email_template_body import PreviewAdminEmailTemplateBody
+from .preview_admin_email_template_response_200 import PreviewAdminEmailTemplateResponse200
 from .preview_content_request_body import PreviewContentRequestBody
 from .preview_content_request_response_200 import PreviewContentRequestResponse200
 from .preview_content_request_response_200_category import PreviewContentRequestResponse200Category
@@ -331,6 +422,7 @@ from .reserve_user_dictionary_upload_response_201_headers import (
 from .reserve_user_dictionary_upload_response_201_method import (
     ReserveUserDictionaryUploadResponse201Method,
 )
+from .revoke_admin_user_sessions_response_200 import RevokeAdminUserSessionsResponse200
 from .search_filters import SearchFilters
 from .search_filters_languages_type_0_item import SearchFiltersLanguagesType0Item
 from .search_filters_languages_type_1 import SearchFiltersLanguagesType1
@@ -391,6 +483,23 @@ from .segment_update_request_text_en import SegmentUpdateRequestTextEn
 from .segment_update_request_text_es import SegmentUpdateRequestTextEs
 from .segment_update_request_text_ja import SegmentUpdateRequestTextJa
 from .segment_urls import SegmentUrls
+from .send_admin_notification_broadcast_body import SendAdminNotificationBroadcastBody
+from .send_admin_notification_broadcast_body_audience import (
+    SendAdminNotificationBroadcastBodyAudience,
+)
+from .send_admin_notification_broadcast_body_kind import SendAdminNotificationBroadcastBodyKind
+from .send_admin_notification_broadcast_response_201 import (
+    SendAdminNotificationBroadcastResponse201,
+)
+from .send_admin_notification_broadcast_response_201_audience import (
+    SendAdminNotificationBroadcastResponse201Audience,
+)
+from .send_admin_notification_broadcast_response_201_kind import (
+    SendAdminNotificationBroadcastResponse201Kind,
+)
+from .send_admin_notification_broadcast_response_201_status import (
+    SendAdminNotificationBroadcastResponse201Status,
+)
 from .set_word_watch_body import SetWordWatchBody
 from .set_word_watch_body_match_mode import SetWordWatchBodyMatchMode
 from .set_word_watch_body_mode import SetWordWatchBodyMode
@@ -400,6 +509,7 @@ from .start_tracker_link_body_provider import StartTrackerLinkBodyProvider
 from .start_tracker_link_response_201 import StartTrackerLinkResponse201
 from .stats_overview import StatsOverview
 from .stats_overview_translations import StatsOverviewTranslations
+from .test_admin_email_broadcast_body import TestAdminEmailBroadcastBody
 from .tier import Tier
 from .token import Token
 from .token_f_item import TokenFItem
@@ -435,6 +545,22 @@ from .update_admin_content_request_body import UpdateAdminContentRequestBody
 from .update_admin_content_request_body_category import UpdateAdminContentRequestBodyCategory
 from .update_admin_content_request_body_kind import UpdateAdminContentRequestBodyKind
 from .update_admin_content_request_body_status import UpdateAdminContentRequestBodyStatus
+from .update_admin_email_broadcast_body import UpdateAdminEmailBroadcastBody
+from .update_admin_email_broadcast_body_audience import UpdateAdminEmailBroadcastBodyAudience
+from .update_admin_email_broadcast_body_audience_params import (
+    UpdateAdminEmailBroadcastBodyAudienceParams,
+)
+from .update_admin_feedback_body import UpdateAdminFeedbackBody
+from .update_admin_notification_setting_body import UpdateAdminNotificationSettingBody
+from .update_admin_notification_setting_body_params import UpdateAdminNotificationSettingBodyParams
+from .update_admin_notification_setting_response_200 import (
+    UpdateAdminNotificationSettingResponse200,
+)
+from .update_admin_notification_setting_response_200_params import (
+    UpdateAdminNotificationSettingResponse200Params,
+)
+from .update_admin_user_role_body import UpdateAdminUserRoleBody
+from .update_admin_user_role_body_role import UpdateAdminUserRoleBodyRole
 from .update_collection_segment_request import UpdateCollectionSegmentRequest
 from .update_email_preferences_by_token_body import UpdateEmailPreferencesByTokenBody
 from .update_email_preferences_by_token_response_200 import UpdateEmailPreferencesByTokenResponse200
@@ -447,6 +573,8 @@ from .update_user_dictionaries_body import UpdateUserDictionariesBody
 from .update_user_dictionaries_body_items_item import UpdateUserDictionariesBodyItemsItem
 from .update_word_watch_body import UpdateWordWatchBody
 from .update_word_watch_body_mode import UpdateWordWatchBodyMode
+from .upload_admin_email_asset_body import UploadAdminEmailAssetBody
+from .upload_admin_email_asset_response_201 import UploadAdminEmailAssetResponse201
 from .user_activity import UserActivity
 from .user_activity_request import UserActivityRequest
 from .user_activity_request_activity_type import UserActivityRequestActivityType
@@ -519,6 +647,10 @@ __all__ = (
     "AddExcludedMediaBody",
     "AddFavoriteMediaBody",
     "AddSegmentToCollectionRequest",
+    "AdminApiUsageRow",
+    "AdminApiUsageRowQuotaSource",
+    "AdminAuditEntry",
+    "AdminAuditEntryDetails",
     "AdminContentRequest",
     "AdminContentRequestExternalSourceType1",
     "AdminContentRequestExternalSourceType2Type1",
@@ -526,15 +658,27 @@ __all__ = (
     "AdminContentRequestPossibleDuplicateOfType0",
     "AdminContentRequestPossibleDuplicateOfType0Status",
     "AdminContentRequestRequesterType0",
+    "AdminDictionariesOverview",
+    "AdminDictionariesOverviewArtifacts",
+    "AdminDictionariesOverviewProblemsItem",
+    "AdminDictionariesOverviewProblemsItemAccountsItem",
+    "AdminDictionariesOverviewProblemsItemStatus",
+    "AdminDictionariesOverviewTopAccountsItem",
+    "AdminEmailBroadcast",
+    "AdminEmailBroadcastAudience",
+    "AdminEmailBroadcastAudienceParams",
+    "AdminEmailBroadcastStatus",
     "AdminEmailEvent",
     "AdminEmailSend",
     "AdminEmailSendSource",
     "AdminEmailSendStatus",
     "AdminEmailSuppression",
     "AdminEmailSuppressionCause",
+    "AdminFeedback",
     "AdminOverview",
     "AdminOverviewAnnouncement",
     "AdminOverviewEmails",
+    "AdminOverviewFeedback",
     "AdminOverviewReports",
     "AdminOverviewRequests",
     "AdminOverviewUsers",
@@ -551,6 +695,11 @@ __all__ = (
     "AdminReportGroup",
     "AdminReportGroupItem",
     "AdminReportListResponse",
+    "AdminUserDetail",
+    "AdminUserDetailCounts",
+    "AdminUserDetailPatreonType0",
+    "AdminUserDetailTrackersItem",
+    "AdminUserSession",
     "AdminUserWithProviders",
     "AdminUserWithProvidersRole",
     "AffectedCountResponse",
@@ -587,6 +736,9 @@ __all__ = (
     "CoveredWordsResponseTierStats",
     "CoveredWordsUpdateRequest",
     "CoveredWordsUpdateResponse",
+    "CreateAdminEmailBroadcastBody",
+    "CreateAdminEmailBroadcastBodyAudience",
+    "CreateAdminEmailBroadcastBodyAudienceParams",
     "CreateContentRequestBody",
     "CreateContentRequestResponse200",
     "CreateContentRequestResponse200Outcome",
@@ -675,11 +827,21 @@ __all__ = (
     "Error503Code",
     "Error503Errors",
     "Error503Status",
+    "EstimateAdminEmailBroadcastBody",
+    "EstimateAdminEmailBroadcastBodyAudience",
+    "EstimateAdminEmailBroadcastBodyAudienceParams",
+    "EstimateAdminEmailBroadcastResponse200",
     "ExternalId",
     "FeedbackFormToken",
     "FeedbackReceipt",
+    "GetAdminApiUsageResponse200",
     "GetAdminEmailResponse200",
+    "GetAdminUsersWithProvidersOrder",
     "GetAdminUsersWithProvidersResponse200",
+    "GetAdminUsersWithProvidersRole",
+    "GetAdminUsersWithProvidersSegment",
+    "GetAdminUsersWithProvidersSort",
+    "GetAdminUsersWithProvidersStatus",
     "GetContentRequestAllowanceResponse200",
     "GetContentRequestAllowanceResponse200Boosts",
     "GetCoveredWordsFilter",
@@ -700,13 +862,32 @@ __all__ = (
     "IdentifyDictionaryWordResponse200",
     "IncludeExpansion",
     "LiftAdminEmailSuppressionBody",
+    "ListAdminAuditLogResponse200",
     "ListAdminContentRequestsCategory",
     "ListAdminContentRequestsResponse200",
     "ListAdminContentRequestsStatus",
+    "ListAdminEmailBroadcastsResponse200",
     "ListAdminEmailsResponse200",
     "ListAdminEmailsResponse200Last24H",
     "ListAdminEmailsStatus",
     "ListAdminEmailSuppressionsResponse200",
+    "ListAdminFeedbackResponse200",
+    "ListAdminFeedbackStatus",
+    "ListAdminNotificationBroadcastsResponse200",
+    "ListAdminNotificationBroadcastsResponse200ItemsItem",
+    "ListAdminNotificationBroadcastsResponse200ItemsItemAudience",
+    "ListAdminNotificationBroadcastsResponse200ItemsItemKind",
+    "ListAdminNotificationBroadcastsResponse200ItemsItemStatus",
+    "ListAdminNotificationSettingsResponse200",
+    "ListAdminNotificationSettingsResponse200ItemsItem",
+    "ListAdminNotificationSettingsResponse200ItemsItemArea",
+    "ListAdminNotificationSettingsResponse200ItemsItemChannels",
+    "ListAdminNotificationSettingsResponse200ItemsItemDefaultParams",
+    "ListAdminNotificationSettingsResponse200ItemsItemParamFieldsItem",
+    "ListAdminNotificationSettingsResponse200ItemsItemParamFieldsItemType",
+    "ListAdminNotificationSettingsResponse200ItemsItemParams",
+    "ListAdminNotificationSettingsResponse200ItemsItemStats7D",
+    "ListAdminNotificationSettingsResponse200ItemsItemTrigger",
     "ListContentRequestsCategory",
     "ListContentRequestsResponse200",
     "ListContentRequestsSort",
@@ -756,6 +937,8 @@ __all__ = (
     "NotificationKind",
     "NotificationPayload",
     "PatreonConnection",
+    "PreviewAdminEmailTemplateBody",
+    "PreviewAdminEmailTemplateResponse200",
     "PreviewContentRequestBody",
     "PreviewContentRequestResponse200",
     "PreviewContentRequestResponse200Category",
@@ -780,6 +963,7 @@ __all__ = (
     "ReserveUserDictionaryUploadResponse201",
     "ReserveUserDictionaryUploadResponse201Headers",
     "ReserveUserDictionaryUploadResponse201Method",
+    "RevokeAdminUserSessionsResponse200",
     "SearchFilters",
     "SearchFiltersLanguagesType0Item",
     "SearchFiltersLanguagesType1",
@@ -838,6 +1022,13 @@ __all__ = (
     "SegmentUpdateRequestTextEs",
     "SegmentUpdateRequestTextJa",
     "SegmentUrls",
+    "SendAdminNotificationBroadcastBody",
+    "SendAdminNotificationBroadcastBodyAudience",
+    "SendAdminNotificationBroadcastBodyKind",
+    "SendAdminNotificationBroadcastResponse201",
+    "SendAdminNotificationBroadcastResponse201Audience",
+    "SendAdminNotificationBroadcastResponse201Kind",
+    "SendAdminNotificationBroadcastResponse201Status",
     "SetWordWatchBody",
     "SetWordWatchBodyMatchMode",
     "SetWordWatchBodyMode",
@@ -847,6 +1038,7 @@ __all__ = (
     "StartTrackerLinkResponse201",
     "StatsOverview",
     "StatsOverviewTranslations",
+    "TestAdminEmailBroadcastBody",
     "Tier",
     "Token",
     "TokenFItem",
@@ -874,6 +1066,16 @@ __all__ = (
     "UpdateAdminContentRequestBodyCategory",
     "UpdateAdminContentRequestBodyKind",
     "UpdateAdminContentRequestBodyStatus",
+    "UpdateAdminEmailBroadcastBody",
+    "UpdateAdminEmailBroadcastBodyAudience",
+    "UpdateAdminEmailBroadcastBodyAudienceParams",
+    "UpdateAdminFeedbackBody",
+    "UpdateAdminNotificationSettingBody",
+    "UpdateAdminNotificationSettingBodyParams",
+    "UpdateAdminNotificationSettingResponse200",
+    "UpdateAdminNotificationSettingResponse200Params",
+    "UpdateAdminUserRoleBody",
+    "UpdateAdminUserRoleBodyRole",
     "UpdateCollectionSegmentRequest",
     "UpdateEmailPreferencesByTokenBody",
     "UpdateEmailPreferencesByTokenResponse200",
@@ -884,6 +1086,8 @@ __all__ = (
     "UpdateUserDictionariesBodyItemsItem",
     "UpdateWordWatchBody",
     "UpdateWordWatchBodyMode",
+    "UploadAdminEmailAssetBody",
+    "UploadAdminEmailAssetResponse201",
     "UserActivity",
     "UserActivityRequest",
     "UserActivityRequestActivityType",
