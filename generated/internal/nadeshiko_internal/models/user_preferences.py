@@ -19,6 +19,7 @@ from ..models.user_preferences_media_name_language import (
     UserPreferencesMediaNameLanguage,
     check_user_preferences_media_name_language,
 )
+from ..models.user_preferences_theme import UserPreferencesTheme, check_user_preferences_theme
 from ..models.user_preferences_translation_languages_item import (
     UserPreferencesTranslationLanguagesItem,
     check_user_preferences_translation_languages_item,
@@ -144,6 +145,10 @@ class UserPreferences:
         site_notifications (UserPreferencesSiteNotifications | Unset): The site channel of the notification centre (the
             bell), per category.
             Absent means on. Email has its own switches in `productEmails`.
+        theme (UserPreferencesTheme | Unset): The reader's chosen appearance, synced across devices. Mirrors the local
+            theme cookie (which still renders SSR before preferences load and serves
+            signed-out readers). When `custom` is stored without an unlocked
+            `customTheme` (e.g. a lapsed membership), the client falls back to `dark`.
         custom_theme (None | Unset | UserPreferencesCustomThemeType0): A patron's custom theme: a light or dark base
             plus an accent and a page
             background. Writing a non-null value needs an active Patreon membership
@@ -169,6 +174,7 @@ class UserPreferences:
     familiar_media: UserPreferencesFamiliarMedia | Unset = UNSET
     product_emails: UserPreferencesProductEmails | Unset = UNSET
     site_notifications: UserPreferencesSiteNotifications | Unset = UNSET
+    theme: UserPreferencesTheme | Unset = UNSET
     custom_theme: None | Unset | UserPreferencesCustomThemeType0 = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -250,6 +256,10 @@ class UserPreferences:
         if not isinstance(self.site_notifications, Unset):
             site_notifications = self.site_notifications.to_dict()
 
+        theme: str | Unset = UNSET
+        if not isinstance(self.theme, Unset):
+            theme = self.theme
+
         custom_theme: dict[str, Any] | None | Unset
         if isinstance(self.custom_theme, Unset):
             custom_theme = UNSET
@@ -291,6 +301,8 @@ class UserPreferences:
             field_dict["productEmails"] = product_emails
         if site_notifications is not UNSET:
             field_dict["siteNotifications"] = site_notifications
+        if theme is not UNSET:
+            field_dict["theme"] = theme
         if custom_theme is not UNSET:
             field_dict["customTheme"] = custom_theme
 
@@ -444,6 +456,13 @@ class UserPreferences:
         else:
             site_notifications = UserPreferencesSiteNotifications.from_dict(_site_notifications)
 
+        _theme = _src.pop("theme", UNSET)
+        theme: UserPreferencesTheme | Unset
+        if isinstance(_theme, Unset):
+            theme = UNSET
+        else:
+            theme = check_user_preferences_theme(_theme)
+
         def _parse_custom_theme(data: object) -> None | Unset | UserPreferencesCustomThemeType0:
             if data is None:
                 return data
@@ -477,6 +496,7 @@ class UserPreferences:
             familiar_media=familiar_media,
             product_emails=product_emails,
             site_notifications=site_notifications,
+            theme=theme,
             custom_theme=custom_theme,
         )
 

@@ -489,6 +489,7 @@ from .user_preferences_media_name_language import UserPreferencesMediaNameLangua
 from .user_preferences_product_emails import UserPreferencesProductEmails
 from .user_preferences_search_history import UserPreferencesSearchHistory
 from .user_preferences_site_notifications import UserPreferencesSiteNotifications
+from .user_preferences_theme import UserPreferencesTheme
 from .user_preferences_translation_languages_item import UserPreferencesTranslationLanguagesItem
 from .user_preferences_translation_visibility_preferences import (
     UserPreferencesTranslationVisibilityPreferences,
@@ -921,6 +922,7 @@ __all__ = (
     "UserPreferencesProductEmails",
     "UserPreferencesSearchHistory",
     "UserPreferencesSiteNotifications",
+    "UserPreferencesTheme",
     "UserPreferencesTranslationLanguagesItem",
     "UserPreferencesTranslationVisibilityPreferences",
     "UserPreferencesTranslationVisibilityPreferencesEN",
