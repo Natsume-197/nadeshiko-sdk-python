@@ -114,6 +114,8 @@ from .create_admin_email_broadcast_body_audience import CreateAdminEmailBroadcas
 from .create_admin_email_broadcast_body_audience_params import (
     CreateAdminEmailBroadcastBodyAudienceParams,
 )
+from .create_admin_poll_body import CreateAdminPollBody
+from .create_admin_poll_body_audience import CreateAdminPollBodyAudience
 from .create_content_request_body import CreateContentRequestBody
 from .create_content_request_response_200 import CreateContentRequestResponse200
 from .create_content_request_response_200_outcome import CreateContentRequestResponse200Outcome
@@ -335,6 +337,7 @@ from .list_admin_notification_settings_response_200_items_item_stats_7d import (
 from .list_admin_notification_settings_response_200_items_item_trigger import (
     ListAdminNotificationSettingsResponse200ItemsItemTrigger,
 )
+from .list_admin_polls_response_200 import ListAdminPollsResponse200
 from .list_content_requests_category import ListContentRequestsCategory
 from .list_content_requests_response_200 import ListContentRequestsResponse200
 from .list_content_requests_sort import ListContentRequestsSort
@@ -352,6 +355,8 @@ from .list_my_content_requests_scope import ListMyContentRequestsScope
 from .list_my_content_requests_sort import ListMyContentRequestsSort
 from .list_my_content_requests_status import ListMyContentRequestsStatus
 from .list_notifications_response_200 import ListNotificationsResponse200
+from .list_polls_response_200 import ListPollsResponse200
+from .list_polls_status import ListPollsStatus
 from .list_segment_revisions_response_200 import ListSegmentRevisionsResponse200
 from .list_tiers_response_200 import ListTiersResponse200
 from .list_user_activity_response_200 import ListUserActivityResponse200
@@ -386,6 +391,9 @@ from .notification import Notification
 from .notification_kind import NotificationKind
 from .notification_payload import NotificationPayload
 from .patreon_connection import PatreonConnection
+from .poll import Poll
+from .poll_audience import PollAudience
+from .poll_options_item import PollOptionsItem
 from .preview_admin_email_template_body import PreviewAdminEmailTemplateBody
 from .preview_admin_email_template_response_200 import PreviewAdminEmailTemplateResponse200
 from .preview_content_request_body import PreviewContentRequestBody
@@ -559,6 +567,8 @@ from .update_admin_notification_setting_response_200 import (
 from .update_admin_notification_setting_response_200_params import (
     UpdateAdminNotificationSettingResponse200Params,
 )
+from .update_admin_poll_body import UpdateAdminPollBody
+from .update_admin_poll_body_audience import UpdateAdminPollBodyAudience
 from .update_admin_user_role_body import UpdateAdminUserRoleBody
 from .update_admin_user_role_body_role import UpdateAdminUserRoleBodyRole
 from .update_collection_segment_request import UpdateCollectionSegmentRequest
@@ -630,6 +640,7 @@ from .user_preferences_translation_visibility_preferences_es import (
 )
 from .user_preferences_word_popup import UserPreferencesWordPopup
 from .user_preferences_word_popup_definition_size import UserPreferencesWordPopupDefinitionSize
+from .vote_poll_body import VotePollBody
 from .word_coverage_tier import WordCoverageTier
 from .word_match import WordMatch
 from .word_match_media import WordMatchMedia
@@ -739,6 +750,8 @@ __all__ = (
     "CreateAdminEmailBroadcastBody",
     "CreateAdminEmailBroadcastBodyAudience",
     "CreateAdminEmailBroadcastBodyAudienceParams",
+    "CreateAdminPollBody",
+    "CreateAdminPollBodyAudience",
     "CreateContentRequestBody",
     "CreateContentRequestResponse200",
     "CreateContentRequestResponse200Outcome",
@@ -888,6 +901,7 @@ __all__ = (
     "ListAdminNotificationSettingsResponse200ItemsItemParams",
     "ListAdminNotificationSettingsResponse200ItemsItemStats7D",
     "ListAdminNotificationSettingsResponse200ItemsItemTrigger",
+    "ListAdminPollsResponse200",
     "ListContentRequestsCategory",
     "ListContentRequestsResponse200",
     "ListContentRequestsSort",
@@ -903,6 +917,8 @@ __all__ = (
     "ListMyContentRequestsSort",
     "ListMyContentRequestsStatus",
     "ListNotificationsResponse200",
+    "ListPollsResponse200",
+    "ListPollsStatus",
     "ListSegmentRevisionsResponse200",
     "ListTiersResponse200",
     "ListUserActivityResponse200",
@@ -937,6 +953,9 @@ __all__ = (
     "NotificationKind",
     "NotificationPayload",
     "PatreonConnection",
+    "Poll",
+    "PollAudience",
+    "PollOptionsItem",
     "PreviewAdminEmailTemplateBody",
     "PreviewAdminEmailTemplateResponse200",
     "PreviewContentRequestBody",
@@ -1074,6 +1093,8 @@ __all__ = (
     "UpdateAdminNotificationSettingBodyParams",
     "UpdateAdminNotificationSettingResponse200",
     "UpdateAdminNotificationSettingResponse200Params",
+    "UpdateAdminPollBody",
+    "UpdateAdminPollBodyAudience",
     "UpdateAdminUserRoleBody",
     "UpdateAdminUserRoleBodyRole",
     "UpdateCollectionSegmentRequest",
@@ -1133,6 +1154,7 @@ __all__ = (
     "UserPreferencesTranslationVisibilityPreferencesES",
     "UserPreferencesWordPopup",
     "UserPreferencesWordPopupDefinitionSize",
+    "VotePollBody",
     "WordCoverageTier",
     "WordMatch",
     "WordMatchMedia",
