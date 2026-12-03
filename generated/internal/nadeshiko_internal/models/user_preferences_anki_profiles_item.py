@@ -6,6 +6,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.user_preferences_anki_profiles_item_export_volume import (
+    UserPreferencesAnkiProfilesItemExportVolume,
+    check_user_preferences_anki_profiles_item_export_volume,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -38,6 +42,12 @@ class UserPreferencesAnkiProfilesItem:
         tags (list[str] | Unset): Extra Anki tags for cards exported with this profile, besides `nadeshiko`.
             Added to new cards and to existing cards an export fills in. Anki tags
             have no spaces, so each item is one tag.
+        export_volume (UserPreferencesAnkiProfilesItemExportVolume | Unset): Volume, in percent of the original, of
+            sentence audio this profile
+            exports to Anki or downloads. Absent means 100: the original file,
+            sent by URL. Below 100 the audio is lowered in the browser and sent
+            as a mono WAV. Only lowers; it does not normalize loudness, and it
+            does not change playback.
     """
 
     id: str
@@ -49,6 +59,7 @@ class UserPreferencesAnkiProfilesItem:
     key: None | str | Unset = UNSET
     open_browser_on_export: bool | Unset = UNSET
     tags: list[str] | Unset = UNSET
+    export_volume: UserPreferencesAnkiProfilesItemExportVolume | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -89,6 +100,10 @@ class UserPreferencesAnkiProfilesItem:
         if not isinstance(self.tags, Unset):
             tags = self.tags
 
+        export_volume: int | Unset = UNSET
+        if not isinstance(self.export_volume, Unset):
+            export_volume = self.export_volume
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -110,6 +125,8 @@ class UserPreferencesAnkiProfilesItem:
             field_dict["openBrowserOnExport"] = open_browser_on_export
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if export_volume is not UNSET:
+            field_dict["exportVolume"] = export_volume
 
         return field_dict
 
@@ -166,6 +183,13 @@ class UserPreferencesAnkiProfilesItem:
 
         tags = cast(list[str], _src.pop("tags", UNSET))
 
+        _export_volume = _src.pop("exportVolume", UNSET)
+        export_volume: UserPreferencesAnkiProfilesItemExportVolume | Unset
+        if isinstance(_export_volume, Unset):
+            export_volume = UNSET
+        else:
+            export_volume = check_user_preferences_anki_profiles_item_export_volume(_export_volume)
+
         user_preferences_anki_profiles_item = cls(
             id=id,
             name=name,
@@ -176,6 +200,7 @@ class UserPreferencesAnkiProfilesItem:
             key=key,
             open_browser_on_export=open_browser_on_export,
             tags=tags,
+            export_volume=export_volume,
         )
 
         user_preferences_anki_profiles_item.additional_properties = _src

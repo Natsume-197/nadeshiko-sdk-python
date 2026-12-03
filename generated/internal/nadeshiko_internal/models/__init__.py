@@ -608,6 +608,9 @@ from .user_me_quota_tier_type_0 import UserMeQuotaTierType0
 from .user_me_user import UserMeUser
 from .user_preferences import UserPreferences
 from .user_preferences_anki_profiles_item import UserPreferencesAnkiProfilesItem
+from .user_preferences_anki_profiles_item_export_volume import (
+    UserPreferencesAnkiProfilesItemExportVolume,
+)
 from .user_preferences_anki_profiles_item_fields_item import (
     UserPreferencesAnkiProfilesItemFieldsItem,
 )
@@ -1132,6 +1135,7 @@ __all__ = (
     "UserMeUser",
     "UserPreferences",
     "UserPreferencesAnkiProfilesItem",
+    "UserPreferencesAnkiProfilesItemExportVolume",
     "UserPreferencesAnkiProfilesItemFieldsItem",
     "UserPreferencesContentRatingPreferences",
     "UserPreferencesContentRatingPreferencesNsfw",
