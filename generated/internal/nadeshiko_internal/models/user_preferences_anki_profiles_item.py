@@ -35,6 +35,9 @@ class UserPreferencesAnkiProfilesItem:
             along, but a profile saved with it off came back from the server
             without the field at all, so turning it off appeared to save and then
             did nothing.
+        tags (list[str] | Unset): Extra Anki tags for cards exported with this profile, besides `nadeshiko`.
+            Added to new cards and to existing cards an export fills in. Anki tags
+            have no spaces, so each item is one tag.
     """
 
     id: str
@@ -45,6 +48,7 @@ class UserPreferencesAnkiProfilesItem:
     fields: list[UserPreferencesAnkiProfilesItemFieldsItem] | Unset = UNSET
     key: None | str | Unset = UNSET
     open_browser_on_export: bool | Unset = UNSET
+    tags: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -81,6 +85,10 @@ class UserPreferencesAnkiProfilesItem:
 
         open_browser_on_export = self.open_browser_on_export
 
+        tags: list[str] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -100,6 +108,8 @@ class UserPreferencesAnkiProfilesItem:
             field_dict["key"] = key
         if open_browser_on_export is not UNSET:
             field_dict["openBrowserOnExport"] = open_browser_on_export
+        if tags is not UNSET:
+            field_dict["tags"] = tags
 
         return field_dict
 
@@ -154,6 +164,8 @@ class UserPreferencesAnkiProfilesItem:
 
         open_browser_on_export = _src.pop("openBrowserOnExport", UNSET)
 
+        tags = cast(list[str], _src.pop("tags", UNSET))
+
         user_preferences_anki_profiles_item = cls(
             id=id,
             name=name,
@@ -163,6 +175,7 @@ class UserPreferencesAnkiProfilesItem:
             fields=fields,
             key=key,
             open_browser_on_export=open_browser_on_export,
+            tags=tags,
         )
 
         user_preferences_anki_profiles_item.additional_properties = _src
