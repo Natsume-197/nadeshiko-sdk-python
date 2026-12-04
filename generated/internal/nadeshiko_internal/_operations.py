@@ -123,6 +123,7 @@ OPERATIONS: tuple[OperationMetadata, ...] = (
     OperationMetadata(name="resend_admin_email", module_path=".api.admin.resend_admin_email", paginated=False, doc="Send a logged email again"),
     OperationMetadata(name="reserve_user_dictionary_upload", module_path=".api.user.reserve_user_dictionary_upload", paginated=False, doc="Reserve a direct upload of a custom Yomitan dictionary"),
     OperationMetadata(name="restore_segment_revision", module_path=".api.media.restore_segment_revision", paginated=False, doc="Restore a segment revision"),
+    OperationMetadata(name="reverse_dictionary_lookup", module_path=".api.search.reverse_dictionary_lookup", paginated=False, doc="Japanese words for an English meaning, for our own server only"),
     OperationMetadata(name="revoke_admin_user_sessions", module_path=".api.admin.revoke_admin_user_sessions", paginated=False, doc="Sign an account out everywhere"),
     OperationMetadata(name="search", module_path=".api.search.search", paginated=True, doc="Search segments by query"),
     OperationMetadata(name="search_collection_segments", module_path=".api.collections.search_collection_segments", paginated=True, doc="Search segments in a collection"),

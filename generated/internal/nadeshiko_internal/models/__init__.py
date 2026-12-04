@@ -430,6 +430,8 @@ from .reserve_user_dictionary_upload_response_201_headers import (
 from .reserve_user_dictionary_upload_response_201_method import (
     ReserveUserDictionaryUploadResponse201Method,
 )
+from .reverse_dictionary_lookup_locale import ReverseDictionaryLookupLocale
+from .reverse_dictionary_lookup_response_200 import ReverseDictionaryLookupResponse200
 from .revoke_admin_user_sessions_response_200 import RevokeAdminUserSessionsResponse200
 from .search_filters import SearchFilters
 from .search_filters_languages_type_0_item import SearchFiltersLanguagesType0Item
@@ -985,6 +987,8 @@ __all__ = (
     "ReserveUserDictionaryUploadResponse201",
     "ReserveUserDictionaryUploadResponse201Headers",
     "ReserveUserDictionaryUploadResponse201Method",
+    "ReverseDictionaryLookupLocale",
+    "ReverseDictionaryLookupResponse200",
     "RevokeAdminUserSessionsResponse200",
     "SearchFilters",
     "SearchFiltersLanguagesType0Item",
