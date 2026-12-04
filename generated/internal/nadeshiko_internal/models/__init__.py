@@ -265,6 +265,22 @@ from .get_dictionary_kanji_index_response_200_kanji_item import (
 )
 from .get_dictionary_kanji_locale import GetDictionaryKanjiLocale
 from .get_dictionary_kanji_related import GetDictionaryKanjiRelated
+from .get_dictionary_vocabulary_level import GetDictionaryVocabularyLevel
+from .get_dictionary_vocabulary_locale import GetDictionaryVocabularyLocale
+from .get_dictionary_vocabulary_response_200 import GetDictionaryVocabularyResponse200
+from .get_dictionary_vocabulary_response_200_level import GetDictionaryVocabularyResponse200Level
+from .get_dictionary_vocabulary_response_200_levels_item import (
+    GetDictionaryVocabularyResponse200LevelsItem,
+)
+from .get_dictionary_vocabulary_response_200_levels_item_level import (
+    GetDictionaryVocabularyResponse200LevelsItemLevel,
+)
+from .get_dictionary_vocabulary_response_200_words_item import (
+    GetDictionaryVocabularyResponse200WordsItem,
+)
+from .get_dictionary_vocabulary_response_200_words_item_furigana_type_0_item import (
+    GetDictionaryVocabularyResponse200WordsItemFuriganaType0Item,
+)
 from .get_email_preferences_by_token_response_200 import GetEmailPreferencesByTokenResponse200
 from .get_email_preferences_by_token_response_200_categories import (
     GetEmailPreferencesByTokenResponse200Categories,
@@ -272,12 +288,34 @@ from .get_email_preferences_by_token_response_200_categories import (
 from .get_email_preferences_by_token_response_200_category import (
     GetEmailPreferencesByTokenResponse200Category,
 )
+from .get_grammar_index_level import GetGrammarIndexLevel
+from .get_grammar_index_response_200 import GetGrammarIndexResponse200
+from .get_grammar_index_response_200_level import GetGrammarIndexResponse200Level
+from .get_grammar_index_response_200_levels_item import GetGrammarIndexResponse200LevelsItem
+from .get_grammar_index_response_200_levels_item_level import (
+    GetGrammarIndexResponse200LevelsItemLevel,
+)
+from .get_grammar_index_response_200_units_item import GetGrammarIndexResponse200UnitsItem
+from .get_grammar_index_response_200_units_item_points_item import (
+    GetGrammarIndexResponse200UnitsItemPointsItem,
+)
+from .get_grammar_lesson_response_200 import GetGrammarLessonResponse200
+from .get_grammar_lesson_response_200_level import GetGrammarLessonResponse200Level
+from .get_grammar_lesson_response_200_media import GetGrammarLessonResponse200Media
+from .get_grammar_lesson_response_200_next_type_0 import GetGrammarLessonResponse200NextType0
+from .get_grammar_lesson_response_200_previous_type_0 import (
+    GetGrammarLessonResponse200PreviousType0,
+)
+from .get_grammar_lesson_response_200_text import GetGrammarLessonResponse200Text
+from .get_grammar_lesson_response_200_unit import GetGrammarLessonResponse200Unit
 from .get_patreon_connection_response_200 import GetPatreonConnectionResponse200
 from .get_unread_notification_count_response_200 import GetUnreadNotificationCountResponse200
 from .get_user_activity_heatmap_response_200 import GetUserActivityHeatmapResponse200
 from .get_user_activity_heatmap_response_200_activity_by_day import (
     GetUserActivityHeatmapResponse200ActivityByDay,
 )
+from .grammar_example import GrammarExample
+from .grammar_sentence import GrammarSentence
 from .heatmap_day_counts import HeatmapDayCounts
 from .identify_dictionary_word_locale import IdentifyDictionaryWordLocale
 from .identify_dictionary_word_response_200 import IdentifyDictionaryWordResponse200
@@ -868,13 +906,37 @@ __all__ = (
     "GetDictionaryKanjiIndexResponse200KanjiItem",
     "GetDictionaryKanjiLocale",
     "GetDictionaryKanjiRelated",
+    "GetDictionaryVocabularyLevel",
+    "GetDictionaryVocabularyLocale",
+    "GetDictionaryVocabularyResponse200",
+    "GetDictionaryVocabularyResponse200Level",
+    "GetDictionaryVocabularyResponse200LevelsItem",
+    "GetDictionaryVocabularyResponse200LevelsItemLevel",
+    "GetDictionaryVocabularyResponse200WordsItem",
+    "GetDictionaryVocabularyResponse200WordsItemFuriganaType0Item",
     "GetEmailPreferencesByTokenResponse200",
     "GetEmailPreferencesByTokenResponse200Categories",
     "GetEmailPreferencesByTokenResponse200Category",
+    "GetGrammarIndexLevel",
+    "GetGrammarIndexResponse200",
+    "GetGrammarIndexResponse200Level",
+    "GetGrammarIndexResponse200LevelsItem",
+    "GetGrammarIndexResponse200LevelsItemLevel",
+    "GetGrammarIndexResponse200UnitsItem",
+    "GetGrammarIndexResponse200UnitsItemPointsItem",
+    "GetGrammarLessonResponse200",
+    "GetGrammarLessonResponse200Level",
+    "GetGrammarLessonResponse200Media",
+    "GetGrammarLessonResponse200NextType0",
+    "GetGrammarLessonResponse200PreviousType0",
+    "GetGrammarLessonResponse200Text",
+    "GetGrammarLessonResponse200Unit",
     "GetPatreonConnectionResponse200",
     "GetUnreadNotificationCountResponse200",
     "GetUserActivityHeatmapResponse200",
     "GetUserActivityHeatmapResponse200ActivityByDay",
+    "GrammarExample",
+    "GrammarSentence",
     "HeatmapDayCounts",
     "IdentifyDictionaryWordLocale",
     "IdentifyDictionaryWordResponse200",

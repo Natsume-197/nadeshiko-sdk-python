@@ -87,8 +87,9 @@ def sync_detailed(
     """Every jōyō and JLPT kanji, for our own server only
 
      The kanji index page's list: the 2,136 jōyō kanji and any other JLPT kanji,
-    each with its school grade, JLPT level, newspaper rank, one reading and one
-    meaning. Called by the frontend server, which caches it.
+    each with its school grade, JLPT level, Kanji Kentei level, stroke count,
+    newspaper rank, one reading and one meaning to show, and every reading and meaning to search. Called
+    by the frontend server, which caches it.
 
     Args:
         locale (GetDictionaryKanjiIndexLocale | Unset):  Default: 'en'.
@@ -120,8 +121,9 @@ def sync(
     """Every jōyō and JLPT kanji, for our own server only
 
      The kanji index page's list: the 2,136 jōyō kanji and any other JLPT kanji,
-    each with its school grade, JLPT level, newspaper rank, one reading and one
-    meaning. Called by the frontend server, which caches it.
+    each with its school grade, JLPT level, Kanji Kentei level, stroke count,
+    newspaper rank, one reading and one meaning to show, and every reading and meaning to search. Called
+    by the frontend server, which caches it.
 
     Args:
         locale (GetDictionaryKanjiIndexLocale | Unset):  Default: 'en'.
@@ -148,8 +150,9 @@ async def asyncio_detailed(
     """Every jōyō and JLPT kanji, for our own server only
 
      The kanji index page's list: the 2,136 jōyō kanji and any other JLPT kanji,
-    each with its school grade, JLPT level, newspaper rank, one reading and one
-    meaning. Called by the frontend server, which caches it.
+    each with its school grade, JLPT level, Kanji Kentei level, stroke count,
+    newspaper rank, one reading and one meaning to show, and every reading and meaning to search. Called
+    by the frontend server, which caches it.
 
     Args:
         locale (GetDictionaryKanjiIndexLocale | Unset):  Default: 'en'.
@@ -179,8 +182,9 @@ async def asyncio(
     """Every jōyō and JLPT kanji, for our own server only
 
      The kanji index page's list: the 2,136 jōyō kanji and any other JLPT kanji,
-    each with its school grade, JLPT level, newspaper rank, one reading and one
-    meaning. Called by the frontend server, which caches it.
+    each with its school grade, JLPT level, Kanji Kentei level, stroke count,
+    newspaper rank, one reading and one meaning to show, and every reading and meaning to search. Called
+    by the frontend server, which caches it.
 
     Args:
         locale (GetDictionaryKanjiIndexLocale | Unset):  Default: 'en'.
