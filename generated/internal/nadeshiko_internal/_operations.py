@@ -73,6 +73,7 @@ OPERATIONS: tuple[OperationMetadata, ...] = (
     OperationMetadata(name="get_feedback_form_token", module_path=".api.feedback.get_feedback_form_token", paginated=False, doc="Issue a feedback form token"),
     OperationMetadata(name="get_grammar_index", module_path=".api.search.get_grammar_index", paginated=False, doc="One JLPT level's grammar lessons, for our own server only"),
     OperationMetadata(name="get_grammar_lesson", module_path=".api.search.get_grammar_lesson", paginated=False, doc="One grammar lesson with its sentences, for our own server only"),
+    OperationMetadata(name="get_grammar_searchable", module_path=".api.search.get_grammar_searchable", paginated=False, doc="All searchable grammar points across JLPT and Non-JLPT levels, for our own server only"),
     OperationMetadata(name="get_me", module_path=".api.user.get_me", paginated=False, doc="Get current user profile"),
     OperationMetadata(name="get_media", module_path=".api.media.get_media", paginated=False, doc="Get single media"),
     OperationMetadata(name="get_patreon_connection", module_path=".api.user.get_patreon_connection", paginated=False, doc="Read the linked Patreon account and current membership"),

@@ -308,6 +308,13 @@ from .get_grammar_lesson_response_200_previous_type_0 import (
 )
 from .get_grammar_lesson_response_200_text import GetGrammarLessonResponse200Text
 from .get_grammar_lesson_response_200_unit import GetGrammarLessonResponse200Unit
+from .get_grammar_searchable_response_200 import GetGrammarSearchableResponse200
+from .get_grammar_searchable_response_200_points_item import (
+    GetGrammarSearchableResponse200PointsItem,
+)
+from .get_grammar_searchable_response_200_points_item_level import (
+    GetGrammarSearchableResponse200PointsItemLevel,
+)
 from .get_patreon_connection_response_200 import GetPatreonConnectionResponse200
 from .get_unread_notification_count_response_200 import GetUnreadNotificationCountResponse200
 from .get_user_activity_heatmap_response_200 import GetUserActivityHeatmapResponse200
@@ -472,6 +479,7 @@ from .reverse_dictionary_lookup_locale import ReverseDictionaryLookupLocale
 from .reverse_dictionary_lookup_response_200 import ReverseDictionaryLookupResponse200
 from .revoke_admin_user_sessions_response_200 import RevokeAdminUserSessionsResponse200
 from .search_filters import SearchFilters
+from .search_filters_grammar_words import SearchFiltersGrammarWords
 from .search_filters_languages_type_0_item import SearchFiltersLanguagesType0Item
 from .search_filters_languages_type_1 import SearchFiltersLanguagesType1
 from .search_filters_languages_type_1_exclude_item import SearchFiltersLanguagesType1ExcludeItem
@@ -931,6 +939,9 @@ __all__ = (
     "GetGrammarLessonResponse200PreviousType0",
     "GetGrammarLessonResponse200Text",
     "GetGrammarLessonResponse200Unit",
+    "GetGrammarSearchableResponse200",
+    "GetGrammarSearchableResponse200PointsItem",
+    "GetGrammarSearchableResponse200PointsItemLevel",
     "GetPatreonConnectionResponse200",
     "GetUnreadNotificationCountResponse200",
     "GetUserActivityHeatmapResponse200",
@@ -1053,6 +1064,7 @@ __all__ = (
     "ReverseDictionaryLookupResponse200",
     "RevokeAdminUserSessionsResponse200",
     "SearchFilters",
+    "SearchFiltersGrammarWords",
     "SearchFiltersLanguagesType0Item",
     "SearchFiltersLanguagesType1",
     "SearchFiltersLanguagesType1ExcludeItem",

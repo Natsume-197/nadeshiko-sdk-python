@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,6 +16,7 @@ from ..models.segment_status import SegmentStatus, check_segment_status
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.search_filters_grammar_words import SearchFiltersGrammarWords
     from ..models.search_filters_languages_type_1 import SearchFiltersLanguagesType1
     from ..models.search_filters_media import SearchFiltersMedia
     from ..models.search_filters_segment_duration_ms import SearchFiltersSegmentDurationMs
@@ -46,6 +47,24 @@ class SearchFilters:
 
             Also accepts the legacy object form `{ exclude: ["en", "es"] }` for backward compatibility.
             The legacy form is translated on receipt: listed codes are excluded from the default language set.
+        grammar (list[str] | Unset): Grammar point slugs to require (AND semantics — every listed point must match the
+            segment).
+            Slugs must belong to searchable grammar points (`search = true`); points with `search_as`
+            resolve to their target slug. Unknown or non-searchable slugs are rejected with `400`.
+
+            One point is open to everyone. Combining two or more (after resolving aliases), or any
+            `grammarExclude`, needs an active Patreon membership; a signed-in account may also try one
+            combination a day for free. An API key without that access gets `403`. The response's
+            `X-Grammar-Access` header says how a combination was granted (`patron`, `trial`).
+        grammar_words (SearchFiltersGrammarWords | Unset): Optional dictionary-form word per required grammar slug (for
+            example, {"nagara":"食べる"}).
+            Requires that word to host an occurrence of that grammar, rather than merely appear elsewhere
+            in the sentence. Keys must also be in `grammar`; aliases resolve with their grammar point.
+            Omit a key to allow any word. This does not change the free-text query or membership rules.
+        grammar_exclude (list[str] | Unset): Grammar point slugs to rule out: a segment matching any listed point is
+            left out.
+            Resolved and validated like `grammar`; a point cannot be both required and ruled out.
+            Gated like a `grammar` combination: see `grammar`.
     """
 
     media: SearchFiltersMedia | Unset = UNSET
@@ -55,6 +74,9 @@ class SearchFilters:
     segment_length_chars: SearchFiltersSegmentLengthChars | Unset = UNSET
     segment_duration_ms: SearchFiltersSegmentDurationMs | Unset = UNSET
     languages: list[SearchFiltersLanguagesType0Item] | SearchFiltersLanguagesType1 | Unset = UNSET
+    grammar: list[str] | Unset = UNSET
+    grammar_words: SearchFiltersGrammarWords | Unset = UNSET
+    grammar_exclude: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -103,6 +125,18 @@ class SearchFilters:
         else:
             languages = self.languages.to_dict()
 
+        grammar: list[str] | Unset = UNSET
+        if not isinstance(self.grammar, Unset):
+            grammar = self.grammar
+
+        grammar_words: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.grammar_words, Unset):
+            grammar_words = self.grammar_words.to_dict()
+
+        grammar_exclude: list[str] | Unset = UNSET
+        if not isinstance(self.grammar_exclude, Unset):
+            grammar_exclude = self.grammar_exclude
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -120,11 +154,18 @@ class SearchFilters:
             field_dict["segmentDurationMs"] = segment_duration_ms
         if languages is not UNSET:
             field_dict["languages"] = languages
+        if grammar is not UNSET:
+            field_dict["grammar"] = grammar
+        if grammar_words is not UNSET:
+            field_dict["grammarWords"] = grammar_words
+        if grammar_exclude is not UNSET:
+            field_dict["grammarExclude"] = grammar_exclude
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.search_filters_grammar_words import SearchFiltersGrammarWords  # noqa: PLC0415
         from ..models.search_filters_languages_type_1 import SearchFiltersLanguagesType1  # noqa: PLC0415
         from ..models.search_filters_media import SearchFiltersMedia  # noqa: PLC0415
         from ..models.search_filters_segment_duration_ms import SearchFiltersSegmentDurationMs  # noqa: PLC0415
@@ -207,6 +248,17 @@ class SearchFilters:
 
         languages = _parse_languages(_src.pop("languages", UNSET))
 
+        grammar = cast(list[str], _src.pop("grammar", UNSET))
+
+        _grammar_words = _src.pop("grammarWords", UNSET)
+        grammar_words: SearchFiltersGrammarWords | Unset
+        if isinstance(_grammar_words, Unset):
+            grammar_words = UNSET
+        else:
+            grammar_words = SearchFiltersGrammarWords.from_dict(_grammar_words)
+
+        grammar_exclude = cast(list[str], _src.pop("grammarExclude", UNSET))
+
         search_filters = cls(
             media=media,
             category=category,
@@ -215,6 +267,9 @@ class SearchFilters:
             segment_length_chars=segment_length_chars,
             segment_duration_ms=segment_duration_ms,
             languages=languages,
+            grammar=grammar,
+            grammar_words=grammar_words,
+            grammar_exclude=grammar_exclude,
         )
 
         search_filters.additional_properties = _src

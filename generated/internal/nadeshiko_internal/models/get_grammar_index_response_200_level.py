@@ -1,6 +1,6 @@
 from typing import Literal
 
-GetGrammarIndexResponse200Level = Literal["N1", "N2", "N3", "N4", "N5"]
+GetGrammarIndexResponse200Level = Literal["N1", "N2", "N3", "N4", "N5", "NON_JLPT"]
 
 GET_GRAMMAR_INDEX_RESPONSE_200_LEVEL_VALUES: set[GetGrammarIndexResponse200Level] = {
     "N1",
@@ -8,6 +8,7 @@ GET_GRAMMAR_INDEX_RESPONSE_200_LEVEL_VALUES: set[GetGrammarIndexResponse200Level
     "N3",
     "N4",
     "N5",
+    "NON_JLPT",
 }
 
 

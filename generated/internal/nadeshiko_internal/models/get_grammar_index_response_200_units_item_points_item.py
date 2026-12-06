@@ -6,6 +6,8 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="GetGrammarIndexResponse200UnitsItemPointsItem")
 
 
@@ -18,6 +20,9 @@ class GetGrammarIndexResponse200UnitsItemPointsItem:
         meaning (str):  Example: may, it is fine to.
         order (int):
         sentences (int): Served sentences the point's rule matches.
+        search (bool | Unset): Whether the point's rule is precise enough to filter search results.
+        search_slug (str | Unset): The grammar slug to pass in `filters.grammar` (this slug or its `search_as` target).
+            Example: te-mo-ii.
     """
 
     slug: str
@@ -25,6 +30,8 @@ class GetGrammarIndexResponse200UnitsItemPointsItem:
     meaning: str
     order: int
     sentences: int
+    search: bool | Unset = UNSET
+    search_slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +45,10 @@ class GetGrammarIndexResponse200UnitsItemPointsItem:
 
         sentences = self.sentences
 
+        search = self.search
+
+        search_slug = self.search_slug
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -49,6 +60,10 @@ class GetGrammarIndexResponse200UnitsItemPointsItem:
                 "sentences": sentences,
             }
         )
+        if search is not UNSET:
+            field_dict["search"] = search
+        if search_slug is not UNSET:
+            field_dict["searchSlug"] = search_slug
 
         return field_dict
 
@@ -65,12 +80,18 @@ class GetGrammarIndexResponse200UnitsItemPointsItem:
 
         sentences = _src.pop("sentences")
 
+        search = _src.pop("search", UNSET)
+
+        search_slug = _src.pop("searchSlug", UNSET)
+
         get_grammar_index_response_200_units_item_points_item = cls(
             slug=slug,
             pattern=pattern,
             meaning=meaning,
             order=order,
             sentences=sentences,
+            search=search,
+            search_slug=search_slug,
         )
 
         get_grammar_index_response_200_units_item_points_item.additional_properties = _src
