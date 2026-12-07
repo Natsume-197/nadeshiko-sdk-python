@@ -53,6 +53,13 @@ class Media:
             publishes as `lastmod` so crawlers can tell a changed title from an
             untouched one. Null for a row never updated since the column was added.
              Example: 2026-08-14T09:12:44.000Z.
+        character_count (int | None | Unset): Total Japanese character count across active segments Example: 122713.
+        word_count (int | None | Unset): Total countable word occurrences across active segments Example: 28291.
+        unique_word_count (int | None | Unset): Distinct countable words across active segments Example: 6259.
+        avg_sentence_length (float | None | Unset): Average Japanese character length per active segment Example: 16.3.
+        avg_difficulty (int | None | Unset): Average estimated difficulty score across active segments Example: 1850.
+        description (None | str | Unset): Short synopsis or description of the media Example: A slice-of-life comedy
+            following the daily adventures of a five-year-old girl..
     """
 
     public_id: str
@@ -75,6 +82,12 @@ class Media:
     season_name: MediaSeasonName
     season_year: int
     updated_at: datetime.datetime | None | Unset = UNSET
+    character_count: int | None | Unset = UNSET
+    word_count: int | None | Unset = UNSET
+    unique_word_count: int | None | Unset = UNSET
+    avg_sentence_length: float | None | Unset = UNSET
+    avg_difficulty: int | None | Unset = UNSET
+    description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -129,6 +142,42 @@ class Media:
         else:
             updated_at = self.updated_at
 
+        character_count: int | None | Unset
+        if isinstance(self.character_count, Unset):
+            character_count = UNSET
+        else:
+            character_count = self.character_count
+
+        word_count: int | None | Unset
+        if isinstance(self.word_count, Unset):
+            word_count = UNSET
+        else:
+            word_count = self.word_count
+
+        unique_word_count: int | None | Unset
+        if isinstance(self.unique_word_count, Unset):
+            unique_word_count = UNSET
+        else:
+            unique_word_count = self.unique_word_count
+
+        avg_sentence_length: float | None | Unset
+        if isinstance(self.avg_sentence_length, Unset):
+            avg_sentence_length = UNSET
+        else:
+            avg_sentence_length = self.avg_sentence_length
+
+        avg_difficulty: int | None | Unset
+        if isinstance(self.avg_difficulty, Unset):
+            avg_difficulty = UNSET
+        else:
+            avg_difficulty = self.avg_difficulty
+
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -156,6 +205,18 @@ class Media:
         )
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if character_count is not UNSET:
+            field_dict["characterCount"] = character_count
+        if word_count is not UNSET:
+            field_dict["wordCount"] = word_count
+        if unique_word_count is not UNSET:
+            field_dict["uniqueWordCount"] = unique_word_count
+        if avg_sentence_length is not UNSET:
+            field_dict["avgSentenceLength"] = avg_sentence_length
+        if avg_difficulty is not UNSET:
+            field_dict["avgDifficulty"] = avg_difficulty
+        if description is not UNSET:
+            field_dict["description"] = description
 
         return field_dict
 
@@ -237,6 +298,60 @@ class Media:
 
         updated_at = _parse_updated_at(_src.pop("updatedAt", UNSET))
 
+        def _parse_character_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        character_count = _parse_character_count(_src.pop("characterCount", UNSET))
+
+        def _parse_word_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        word_count = _parse_word_count(_src.pop("wordCount", UNSET))
+
+        def _parse_unique_word_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        unique_word_count = _parse_unique_word_count(_src.pop("uniqueWordCount", UNSET))
+
+        def _parse_avg_sentence_length(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        avg_sentence_length = _parse_avg_sentence_length(_src.pop("avgSentenceLength", UNSET))
+
+        def _parse_avg_difficulty(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        avg_difficulty = _parse_avg_difficulty(_src.pop("avgDifficulty", UNSET))
+
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(_src.pop("description", UNSET))
+
         media = cls(
             public_id=public_id,
             slug=slug,
@@ -258,6 +373,12 @@ class Media:
             season_name=season_name,
             season_year=season_year,
             updated_at=updated_at,
+            character_count=character_count,
+            word_count=word_count,
+            unique_word_count=unique_word_count,
+            avg_sentence_length=avg_sentence_length,
+            avg_difficulty=avg_difficulty,
+            description=description,
         )
 
         media.additional_properties = _src
