@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,12 +19,12 @@ class ListWordWatchesResponse200:
     Attributes:
         items (list[WordWatch]):
         active_count (int):
-        limit (int): Active alerts this reader may have (more for patrons).
+        limit (int | None): Active alerts this reader may have; null for patrons (no cap).
     """
 
     items: list[WordWatch]
     active_count: int
-    limit: int
+    limit: int | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +35,7 @@ class ListWordWatchesResponse200:
 
         active_count = self.active_count
 
+        limit: int | None
         limit = self.limit
 
         field_dict: dict[str, Any] = {}
@@ -63,7 +64,12 @@ class ListWordWatchesResponse200:
 
         active_count = _src.pop("activeCount")
 
-        limit = _src.pop("limit")
+        def _parse_limit(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        limit = _parse_limit(_src.pop("limit"))
 
         list_word_watches_response_200 = cls(
             items=items,
