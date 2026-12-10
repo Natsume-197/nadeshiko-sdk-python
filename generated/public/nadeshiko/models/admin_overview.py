@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 if TYPE_CHECKING:
     from ..models.admin_overview_announcement import AdminOverviewAnnouncement
     from ..models.admin_overview_emails import AdminOverviewEmails
+    from ..models.admin_overview_feedback import AdminOverviewFeedback
     from ..models.admin_overview_reports import AdminOverviewReports
     from ..models.admin_overview_requests import AdminOverviewRequests
     from ..models.admin_overview_users import AdminOverviewUsers
@@ -26,6 +27,7 @@ class AdminOverview:
         users (AdminOverviewUsers):
         announcement (AdminOverviewAnnouncement):
         emails (AdminOverviewEmails):
+        feedback (AdminOverviewFeedback):
     """
 
     reports: AdminOverviewReports
@@ -33,6 +35,7 @@ class AdminOverview:
     users: AdminOverviewUsers
     announcement: AdminOverviewAnnouncement
     emails: AdminOverviewEmails
+    feedback: AdminOverviewFeedback
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,6 +49,8 @@ class AdminOverview:
 
         emails = self.emails.to_dict()
 
+        feedback = self.feedback.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -55,6 +60,7 @@ class AdminOverview:
                 "users": users,
                 "announcement": announcement,
                 "emails": emails,
+                "feedback": feedback,
             }
         )
 
@@ -64,6 +70,7 @@ class AdminOverview:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.admin_overview_announcement import AdminOverviewAnnouncement  # noqa: PLC0415
         from ..models.admin_overview_emails import AdminOverviewEmails  # noqa: PLC0415
+        from ..models.admin_overview_feedback import AdminOverviewFeedback  # noqa: PLC0415
         from ..models.admin_overview_reports import AdminOverviewReports  # noqa: PLC0415
         from ..models.admin_overview_requests import AdminOverviewRequests  # noqa: PLC0415
         from ..models.admin_overview_users import AdminOverviewUsers  # noqa: PLC0415
@@ -79,12 +86,15 @@ class AdminOverview:
 
         emails = AdminOverviewEmails.from_dict(_src.pop("emails"))
 
+        feedback = AdminOverviewFeedback.from_dict(_src.pop("feedback"))
+
         admin_overview = cls(
             reports=reports,
             requests=requests,
             users=users,
             announcement=announcement,
             emails=emails,
+            feedback=feedback,
         )
 
         admin_overview.additional_properties = _src

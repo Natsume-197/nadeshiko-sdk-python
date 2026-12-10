@@ -25,12 +25,14 @@ class Notification:
         id (UUID):
         kind (NotificationKind): `word-available`: watched words that started returning sentences.
             `word-digest`: new sentences for followed words this week.
-            `request-update`: a content request the reader backed started or shipped.
-        payload (NotificationPayload): What the site needs to draw the entry. Word kinds carry `words`, a list of
-            `{ query, matchMode, titles, sentences | newSentences }` (the site builds the
-            link from the query and match mode); `request-update` carries
-            `{ status, title, path }`.
+            `request-update`: a content request the reader backed changed status.
+            `report-resolved`: one or more of the reader's sentence reports were fixed.
+            `site-announcement`: official release or site-wide announcement (pinned until read).
+            `admin-message`: direct official message from an admin (pinned until read).
+        payload (NotificationPayload):
         read (bool):
+        pinned (bool): True for unread official notices pinned at the top of the bell.
+        group_count (int): Number of folded events represented by this row (1 when not grouped).
         created_at (datetime.datetime):
     """
 
@@ -38,6 +40,8 @@ class Notification:
     kind: NotificationKind
     payload: NotificationPayload
     read: bool
+    pinned: bool
+    group_count: int
     created_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -50,6 +54,10 @@ class Notification:
 
         read = self.read
 
+        pinned = self.pinned
+
+        group_count = self.group_count
+
         created_at = self.created_at.isoformat()
 
         field_dict: dict[str, Any] = {}
@@ -60,6 +68,8 @@ class Notification:
                 "kind": kind,
                 "payload": payload,
                 "read": read,
+                "pinned": pinned,
+                "groupCount": group_count,
                 "createdAt": created_at,
             }
         )
@@ -79,6 +89,10 @@ class Notification:
 
         read = _src.pop("read")
 
+        pinned = _src.pop("pinned")
+
+        group_count = _src.pop("groupCount")
+
         created_at = datetime.datetime.fromisoformat(_src.pop("createdAt"))
 
         notification = cls(
@@ -86,6 +100,8 @@ class Notification:
             kind=kind,
             payload=payload,
             read=read,
+            pinned=pinned,
+            group_count=group_count,
             created_at=created_at,
         )
 

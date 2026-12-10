@@ -59,6 +59,7 @@ class MediaCreateRequest:
         end_date (datetime.date | Unset): End date of the media (last airing/release) Example: 2011-04-02.
         studio (None | str | Unset): Animation studio that produced the media. Pass `null` to explicitly mark as
             unknown. Example: J.C.STAFF.
+        description (None | str | Unset): Short synopsis or description of the media. Pass `null` to clear.
         storage_base_path (str | Unset): Base path for R2/CDN storage (e.g. "media/21459") Example: media/21459.
     """
 
@@ -78,6 +79,7 @@ class MediaCreateRequest:
     external_ids: ExternalId | Unset = UNSET
     end_date: datetime.date | Unset = UNSET
     studio: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
     storage_base_path: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -122,6 +124,12 @@ class MediaCreateRequest:
         else:
             studio = self.studio
 
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
         storage_base_path = self.storage_base_path
 
         field_dict: dict[str, Any] = {}
@@ -149,6 +157,8 @@ class MediaCreateRequest:
             field_dict["endDate"] = end_date
         if studio is not UNSET:
             field_dict["studio"] = studio
+        if description is not UNSET:
+            field_dict["description"] = description
         if storage_base_path is not UNSET:
             field_dict["storageBasePath"] = storage_base_path
 
@@ -208,6 +218,15 @@ class MediaCreateRequest:
 
         studio = _parse_studio(_src.pop("studio", UNSET))
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(_src.pop("description", UNSET))
+
         storage_base_path = _src.pop("storageBasePath", UNSET)
 
         media_create_request = cls(
@@ -227,6 +246,7 @@ class MediaCreateRequest:
             external_ids=external_ids,
             end_date=end_date,
             studio=studio,
+            description=description,
             storage_base_path=storage_base_path,
         )
 

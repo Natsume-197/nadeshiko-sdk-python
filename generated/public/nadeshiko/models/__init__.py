@@ -6,6 +6,10 @@ from .activity_type import ActivityType
 from .add_excluded_media_body import AddExcludedMediaBody
 from .add_favorite_media_body import AddFavoriteMediaBody
 from .add_segment_to_collection_request import AddSegmentToCollectionRequest
+from .admin_api_usage_row import AdminApiUsageRow
+from .admin_api_usage_row_quota_source import AdminApiUsageRowQuotaSource
+from .admin_audit_entry import AdminAuditEntry
+from .admin_audit_entry_details import AdminAuditEntryDetails
 from .admin_content_request import AdminContentRequest
 from .admin_content_request_external_source_type_1 import AdminContentRequestExternalSourceType1
 from .admin_content_request_external_source_type_2_type_1 import (
@@ -21,15 +25,31 @@ from .admin_content_request_possible_duplicate_of_type_0_status import (
     AdminContentRequestPossibleDuplicateOfType0Status,
 )
 from .admin_content_request_requester_type_0 import AdminContentRequestRequesterType0
+from .admin_dictionaries_overview import AdminDictionariesOverview
+from .admin_dictionaries_overview_artifacts import AdminDictionariesOverviewArtifacts
+from .admin_dictionaries_overview_problems_item import AdminDictionariesOverviewProblemsItem
+from .admin_dictionaries_overview_problems_item_accounts_item import (
+    AdminDictionariesOverviewProblemsItemAccountsItem,
+)
+from .admin_dictionaries_overview_problems_item_status import (
+    AdminDictionariesOverviewProblemsItemStatus,
+)
+from .admin_dictionaries_overview_top_accounts_item import AdminDictionariesOverviewTopAccountsItem
+from .admin_email_broadcast import AdminEmailBroadcast
+from .admin_email_broadcast_audience import AdminEmailBroadcastAudience
+from .admin_email_broadcast_audience_params import AdminEmailBroadcastAudienceParams
+from .admin_email_broadcast_status import AdminEmailBroadcastStatus
 from .admin_email_event import AdminEmailEvent
 from .admin_email_send import AdminEmailSend
 from .admin_email_send_source import AdminEmailSendSource
 from .admin_email_send_status import AdminEmailSendStatus
 from .admin_email_suppression import AdminEmailSuppression
 from .admin_email_suppression_cause import AdminEmailSuppressionCause
+from .admin_feedback import AdminFeedback
 from .admin_overview import AdminOverview
 from .admin_overview_announcement import AdminOverviewAnnouncement
 from .admin_overview_emails import AdminOverviewEmails
+from .admin_overview_feedback import AdminOverviewFeedback
 from .admin_overview_reports import AdminOverviewReports
 from .admin_overview_requests import AdminOverviewRequests
 from .admin_overview_users import AdminOverviewUsers
@@ -48,6 +68,11 @@ from .admin_patreon_overview_tiers_item import AdminPatreonOverviewTiersItem
 from .admin_report_group import AdminReportGroup
 from .admin_report_group_item import AdminReportGroupItem
 from .admin_report_list_response import AdminReportListResponse
+from .admin_user_detail import AdminUserDetail
+from .admin_user_detail_counts import AdminUserDetailCounts
+from .admin_user_detail_patreon_type_0 import AdminUserDetailPatreonType0
+from .admin_user_detail_trackers_item import AdminUserDetailTrackersItem
+from .admin_user_session import AdminUserSession
 from .admin_user_with_providers import AdminUserWithProviders
 from .admin_user_with_providers_role import AdminUserWithProvidersRole
 from .affected_count_response import AffectedCountResponse
@@ -88,11 +113,17 @@ from .dictionary_candidate import DictionaryCandidate
 from .dictionary_candidate_custom_frequencies_item import DictionaryCandidateCustomFrequenciesItem
 from .dictionary_candidate_entries_item import DictionaryCandidateEntriesItem
 from .dictionary_candidate_entries_item_senses_item import DictionaryCandidateEntriesItemSensesItem
+from .dictionary_candidate_entries_item_senses_item_antonyms_item import (
+    DictionaryCandidateEntriesItemSensesItemAntonymsItem,
+)
 from .dictionary_candidate_entries_item_senses_item_definitions_item import (
     DictionaryCandidateEntriesItemSensesItemDefinitionsItem,
 )
 from .dictionary_candidate_entries_item_senses_item_definitions_item_lang import (
     DictionaryCandidateEntriesItemSensesItemDefinitionsItemLang,
+)
+from .dictionary_candidate_entries_item_senses_item_see_also_item import (
+    DictionaryCandidateEntriesItemSensesItemSeeAlsoItem,
 )
 from .dictionary_candidate_entries_item_senses_item_tags_item import (
     DictionaryCandidateEntriesItemSensesItemTagsItem,
@@ -113,6 +144,31 @@ from .dictionary_candidate_parts_item import DictionaryCandidatePartsItem
 from .dictionary_candidate_pitch_item import DictionaryCandidatePitchItem
 from .dictionary_kanji import DictionaryKanji
 from .dictionary_kanji_components_item import DictionaryKanjiComponentsItem
+from .dictionary_kanji_custom import DictionaryKanjiCustom
+from .dictionary_kanji_custom_entries_item import DictionaryKanjiCustomEntriesItem
+from .dictionary_kanji_custom_entries_item_senses_item import (
+    DictionaryKanjiCustomEntriesItemSensesItem,
+)
+from .dictionary_kanji_custom_entries_item_senses_item_definitions_item import (
+    DictionaryKanjiCustomEntriesItemSensesItemDefinitionsItem,
+)
+from .dictionary_kanji_custom_entries_item_senses_item_definitions_item_lang import (
+    DictionaryKanjiCustomEntriesItemSensesItemDefinitionsItemLang,
+)
+from .dictionary_kanji_custom_entries_item_senses_item_tags_item import (
+    DictionaryKanjiCustomEntriesItemSensesItemTagsItem,
+)
+from .dictionary_kanji_custom_entries_item_senses_item_tags_item_category import (
+    DictionaryKanjiCustomEntriesItemSensesItemTagsItemCategory,
+)
+from .dictionary_kanji_custom_entries_item_stats_item import (
+    DictionaryKanjiCustomEntriesItemStatsItem,
+)
+from .dictionary_kanji_custom_entries_item_tags_item import DictionaryKanjiCustomEntriesItemTagsItem
+from .dictionary_kanji_custom_entries_item_tags_item_category import (
+    DictionaryKanjiCustomEntriesItemTagsItemCategory,
+)
+from .dictionary_kanji_custom_frequencies_item import DictionaryKanjiCustomFrequenciesItem
 from .dictionary_kanji_meanings_language import DictionaryKanjiMeaningsLanguage
 from .dictionary_kanji_radical_type_0 import DictionaryKanjiRadicalType0
 from .dictionary_kanji_readings_item import DictionaryKanjiReadingsItem
@@ -167,6 +223,8 @@ from .get_user_activity_heatmap_response_200 import GetUserActivityHeatmapRespon
 from .get_user_activity_heatmap_response_200_activity_by_day import (
     GetUserActivityHeatmapResponse200ActivityByDay,
 )
+from .grammar_example import GrammarExample
+from .grammar_sentence import GrammarSentence
 from .heatmap_day_counts import HeatmapDayCounts
 from .include_expansion import IncludeExpansion
 from .list_excluded_media_response_200 import ListExcludedMediaResponse200
@@ -204,6 +262,9 @@ from .notification import Notification
 from .notification_kind import NotificationKind
 from .notification_payload import NotificationPayload
 from .patreon_connection import PatreonConnection
+from .poll import Poll
+from .poll_audience import PollAudience
+from .poll_options_item import PollOptionsItem
 from .report import Report
 from .report_data_type_0 import ReportDataType0
 from .report_reason import ReportReason
@@ -219,6 +280,7 @@ from .report_target_segment_input_type import ReportTargetSegmentInputType
 from .report_target_segment_type import ReportTargetSegmentType
 from .report_target_type import ReportTargetType
 from .search_filters import SearchFilters
+from .search_filters_grammar_words import SearchFiltersGrammarWords
 from .search_filters_languages_type_0_item import SearchFiltersLanguagesType0Item
 from .search_filters_languages_type_1 import SearchFiltersLanguagesType1
 from .search_filters_languages_type_1_exclude_item import SearchFiltersLanguagesType1ExcludeItem
@@ -336,6 +398,9 @@ from .user_me_quota_tier_type_0 import UserMeQuotaTierType0
 from .user_me_user import UserMeUser
 from .user_preferences import UserPreferences
 from .user_preferences_anki_profiles_item import UserPreferencesAnkiProfilesItem
+from .user_preferences_anki_profiles_item_export_volume import (
+    UserPreferencesAnkiProfilesItemExportVolume,
+)
 from .user_preferences_anki_profiles_item_fields_item import (
     UserPreferencesAnkiProfilesItemFieldsItem,
 )
@@ -355,6 +420,7 @@ from .user_preferences_media_name_language import UserPreferencesMediaNameLangua
 from .user_preferences_product_emails import UserPreferencesProductEmails
 from .user_preferences_search_history import UserPreferencesSearchHistory
 from .user_preferences_site_notifications import UserPreferencesSiteNotifications
+from .user_preferences_theme import UserPreferencesTheme
 from .user_preferences_translation_languages_item import UserPreferencesTranslationLanguagesItem
 from .user_preferences_translation_visibility_preferences import (
     UserPreferencesTranslationVisibilityPreferences,
@@ -384,6 +450,10 @@ __all__ = (
     "AddExcludedMediaBody",
     "AddFavoriteMediaBody",
     "AddSegmentToCollectionRequest",
+    "AdminApiUsageRow",
+    "AdminApiUsageRowQuotaSource",
+    "AdminAuditEntry",
+    "AdminAuditEntryDetails",
     "AdminContentRequest",
     "AdminContentRequestExternalSourceType1",
     "AdminContentRequestExternalSourceType2Type1",
@@ -391,15 +461,27 @@ __all__ = (
     "AdminContentRequestPossibleDuplicateOfType0",
     "AdminContentRequestPossibleDuplicateOfType0Status",
     "AdminContentRequestRequesterType0",
+    "AdminDictionariesOverview",
+    "AdminDictionariesOverviewArtifacts",
+    "AdminDictionariesOverviewProblemsItem",
+    "AdminDictionariesOverviewProblemsItemAccountsItem",
+    "AdminDictionariesOverviewProblemsItemStatus",
+    "AdminDictionariesOverviewTopAccountsItem",
+    "AdminEmailBroadcast",
+    "AdminEmailBroadcastAudience",
+    "AdminEmailBroadcastAudienceParams",
+    "AdminEmailBroadcastStatus",
     "AdminEmailEvent",
     "AdminEmailSend",
     "AdminEmailSendSource",
     "AdminEmailSendStatus",
     "AdminEmailSuppression",
     "AdminEmailSuppressionCause",
+    "AdminFeedback",
     "AdminOverview",
     "AdminOverviewAnnouncement",
     "AdminOverviewEmails",
+    "AdminOverviewFeedback",
     "AdminOverviewReports",
     "AdminOverviewRequests",
     "AdminOverviewUsers",
@@ -416,6 +498,11 @@ __all__ = (
     "AdminReportGroup",
     "AdminReportGroupItem",
     "AdminReportListResponse",
+    "AdminUserDetail",
+    "AdminUserDetailCounts",
+    "AdminUserDetailPatreonType0",
+    "AdminUserDetailTrackersItem",
+    "AdminUserSession",
     "AdminUserWithProviders",
     "AdminUserWithProvidersRole",
     "AffectedCountResponse",
@@ -456,8 +543,10 @@ __all__ = (
     "DictionaryCandidateCustomFrequenciesItem",
     "DictionaryCandidateEntriesItem",
     "DictionaryCandidateEntriesItemSensesItem",
+    "DictionaryCandidateEntriesItemSensesItemAntonymsItem",
     "DictionaryCandidateEntriesItemSensesItemDefinitionsItem",
     "DictionaryCandidateEntriesItemSensesItemDefinitionsItemLang",
+    "DictionaryCandidateEntriesItemSensesItemSeeAlsoItem",
     "DictionaryCandidateEntriesItemSensesItemTagsItem",
     "DictionaryCandidateEntriesItemSensesItemTagsItemCategory",
     "DictionaryCandidateFormsItem",
@@ -469,6 +558,17 @@ __all__ = (
     "DictionaryCandidatePitchItem",
     "DictionaryKanji",
     "DictionaryKanjiComponentsItem",
+    "DictionaryKanjiCustom",
+    "DictionaryKanjiCustomEntriesItem",
+    "DictionaryKanjiCustomEntriesItemSensesItem",
+    "DictionaryKanjiCustomEntriesItemSensesItemDefinitionsItem",
+    "DictionaryKanjiCustomEntriesItemSensesItemDefinitionsItemLang",
+    "DictionaryKanjiCustomEntriesItemSensesItemTagsItem",
+    "DictionaryKanjiCustomEntriesItemSensesItemTagsItemCategory",
+    "DictionaryKanjiCustomEntriesItemStatsItem",
+    "DictionaryKanjiCustomEntriesItemTagsItem",
+    "DictionaryKanjiCustomEntriesItemTagsItemCategory",
+    "DictionaryKanjiCustomFrequenciesItem",
     "DictionaryKanjiMeaningsLanguage",
     "DictionaryKanjiRadicalType0",
     "DictionaryKanjiReadingsItem",
@@ -519,6 +619,8 @@ __all__ = (
     "FeedbackReceipt",
     "GetUserActivityHeatmapResponse200",
     "GetUserActivityHeatmapResponse200ActivityByDay",
+    "GrammarExample",
+    "GrammarSentence",
     "HeatmapDayCounts",
     "IncludeExpansion",
     "ListExcludedMediaResponse200",
@@ -554,6 +656,9 @@ __all__ = (
     "NotificationKind",
     "NotificationPayload",
     "PatreonConnection",
+    "Poll",
+    "PollAudience",
+    "PollOptionsItem",
     "Report",
     "ReportDataType0",
     "ReportReason",
@@ -569,6 +674,7 @@ __all__ = (
     "ReportTargetSegmentType",
     "ReportTargetType",
     "SearchFilters",
+    "SearchFiltersGrammarWords",
     "SearchFiltersLanguagesType0Item",
     "SearchFiltersLanguagesType1",
     "SearchFiltersLanguagesType1ExcludeItem",
@@ -676,6 +782,7 @@ __all__ = (
     "UserMeUser",
     "UserPreferences",
     "UserPreferencesAnkiProfilesItem",
+    "UserPreferencesAnkiProfilesItemExportVolume",
     "UserPreferencesAnkiProfilesItemFieldsItem",
     "UserPreferencesContentRatingPreferences",
     "UserPreferencesContentRatingPreferencesNsfw",
@@ -691,6 +798,7 @@ __all__ = (
     "UserPreferencesProductEmails",
     "UserPreferencesSearchHistory",
     "UserPreferencesSiteNotifications",
+    "UserPreferencesTheme",
     "UserPreferencesTranslationLanguagesItem",
     "UserPreferencesTranslationVisibilityPreferences",
     "UserPreferencesTranslationVisibilityPreferencesEN",

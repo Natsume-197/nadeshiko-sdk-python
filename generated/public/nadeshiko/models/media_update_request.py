@@ -58,6 +58,7 @@ class MediaUpdateRequest:
             ba0cbe173ed310528f16130273662a60.
         studio (None | str | Unset): Animation studio that produced the media. Pass `null` to clear back to unknown.
             Example: J.C.STAFF.
+        description (None | str | Unset): Short synopsis or description of the media. Pass `null` to clear.
         season_name (MediaUpdateRequestSeasonName | Unset): Airing season label for the media Example: FALL.
         season_year (int | Unset): Airing year for the media Example: 2010.
         storage_base_path (str | Unset): Base path for R2/CDN storage (e.g. "media/21459") Example: media/21459.
@@ -78,6 +79,7 @@ class MediaUpdateRequest:
     version: str | Unset = UNSET
     hash_salt: str | Unset = UNSET
     studio: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
     season_name: MediaUpdateRequestSeasonName | Unset = UNSET
     season_year: int | Unset = UNSET
     storage_base_path: str | Unset = UNSET
@@ -137,6 +139,12 @@ class MediaUpdateRequest:
         else:
             studio = self.studio
 
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
         season_name: str | Unset = UNSET
         if not isinstance(self.season_name, Unset):
             season_name = self.season_name
@@ -178,6 +186,8 @@ class MediaUpdateRequest:
             field_dict["hashSalt"] = hash_salt
         if studio is not UNSET:
             field_dict["studio"] = studio
+        if description is not UNSET:
+            field_dict["description"] = description
         if season_name is not UNSET:
             field_dict["seasonName"] = season_name
         if season_year is not UNSET:
@@ -274,6 +284,15 @@ class MediaUpdateRequest:
 
         studio = _parse_studio(_src.pop("studio", UNSET))
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(_src.pop("description", UNSET))
+
         _season_name = _src.pop("seasonName", UNSET)
         season_name: MediaUpdateRequestSeasonName | Unset
         if isinstance(_season_name, Unset):
@@ -302,6 +321,7 @@ class MediaUpdateRequest:
             version=version,
             hash_salt=hash_salt,
             studio=studio,
+            description=description,
             season_name=season_name,
             season_year=season_year,
             storage_base_path=storage_base_path,

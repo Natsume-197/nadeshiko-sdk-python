@@ -1,9 +1,19 @@
 from typing import Literal
 
-NotificationKind = Literal["request-update", "word-available", "word-digest"]
+NotificationKind = Literal[
+    "admin-message",
+    "report-resolved",
+    "request-update",
+    "site-announcement",
+    "word-available",
+    "word-digest",
+]
 
 NOTIFICATION_KIND_VALUES: set[NotificationKind] = {
+    "admin-message",
+    "report-resolved",
     "request-update",
+    "site-announcement",
     "word-available",
     "word-digest",
 }
