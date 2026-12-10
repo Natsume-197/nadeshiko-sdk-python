@@ -25,8 +25,8 @@ class Poll:
         id (UUID):
         question (str):
         multiple (bool): True when a vote may pick several options.
-        audience (PollAudience): ALL lets every signed-in account vote; PATRONS only accounts with an active Patreon
-            membership.
+        audience (PollAudience): Legacy. Every signed-in account may vote in every poll; PATRONS remains only on old
+            polls.
         closes_at (datetime.datetime | None): Null keeps the poll open until it is closed by hand.
         is_open (bool):
         voter_count (int): Accounts that voted.
@@ -34,7 +34,7 @@ class Poll:
         my_vote (list[UUID] | None): The option ids the reader picked, or null when they have not voted (or are signed
             out).
         can_vote (bool): The reader is signed in
-        restricted (bool): A patron poll the reader may not vote on (signed out or not a patron).
+        restricted (bool): Legacy
         created_at (datetime.datetime):
     """
 
