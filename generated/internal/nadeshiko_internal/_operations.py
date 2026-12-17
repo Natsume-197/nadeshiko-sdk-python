@@ -70,6 +70,8 @@ OPERATIONS: tuple[OperationMetadata, ...] = (
     OperationMetadata(name="get_dictionary_vocabulary", module_path=".api.search.get_dictionary_vocabulary", paginated=False, doc="Every word of one JLPT level, for our own server only"),
     OperationMetadata(name="get_email_preferences_by_token", module_path=".api.email.get_email_preferences_by_token", paginated=False, doc="Read email preferences from an unsubscribe token"),
     OperationMetadata(name="get_episode", module_path=".api.media.get_episode", paginated=False, doc="Get single episode"),
+    OperationMetadata(name="get_episode_stats", module_path=".api.media.get_episode_stats", paginated=False, doc="Figures for every episode of a title, for our own server only"),
+    OperationMetadata(name="get_episode_words", module_path=".api.media.get_episode_words", paginated=False, doc="One episode's words with where they are said, for our own server only"),
     OperationMetadata(name="get_feedback_form_token", module_path=".api.feedback.get_feedback_form_token", paginated=False, doc="Issue a feedback form token"),
     OperationMetadata(name="get_grammar_index", module_path=".api.search.get_grammar_index", paginated=False, doc="One JLPT level's grammar lessons, for our own server only"),
     OperationMetadata(name="get_grammar_lesson", module_path=".api.search.get_grammar_lesson", paginated=False, doc="One grammar lesson with its sentences, for our own server only"),

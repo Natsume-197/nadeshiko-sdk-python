@@ -288,6 +288,21 @@ from .get_email_preferences_by_token_response_200_categories import (
 from .get_email_preferences_by_token_response_200_category import (
     GetEmailPreferencesByTokenResponse200Category,
 )
+from .get_episode_stats_response_200 import GetEpisodeStatsResponse200
+from .get_episode_stats_response_200_episodes_item import GetEpisodeStatsResponse200EpisodesItem
+from .get_episode_stats_response_200_episodes_item_difficulty import (
+    GetEpisodeStatsResponse200EpisodesItemDifficulty,
+)
+from .get_episode_stats_response_200_episodes_item_estimates import (
+    GetEpisodeStatsResponse200EpisodesItemEstimates,
+)
+from .get_episode_words_locale import GetEpisodeWordsLocale
+from .get_episode_words_response_200 import GetEpisodeWordsResponse200
+from .get_episode_words_response_200_unlisted_item import GetEpisodeWordsResponse200UnlistedItem
+from .get_episode_words_response_200_words_item import GetEpisodeWordsResponse200WordsItem
+from .get_episode_words_response_200_words_item_furigana_type_0_item import (
+    GetEpisodeWordsResponse200WordsItemFuriganaType0Item,
+)
 from .get_grammar_index_level import GetGrammarIndexLevel
 from .get_grammar_index_response_200 import GetGrammarIndexResponse200
 from .get_grammar_index_response_200_level import GetGrammarIndexResponse200Level
@@ -925,6 +940,15 @@ __all__ = (
     "GetEmailPreferencesByTokenResponse200",
     "GetEmailPreferencesByTokenResponse200Categories",
     "GetEmailPreferencesByTokenResponse200Category",
+    "GetEpisodeStatsResponse200",
+    "GetEpisodeStatsResponse200EpisodesItem",
+    "GetEpisodeStatsResponse200EpisodesItemDifficulty",
+    "GetEpisodeStatsResponse200EpisodesItemEstimates",
+    "GetEpisodeWordsLocale",
+    "GetEpisodeWordsResponse200",
+    "GetEpisodeWordsResponse200UnlistedItem",
+    "GetEpisodeWordsResponse200WordsItem",
+    "GetEpisodeWordsResponse200WordsItemFuriganaType0Item",
     "GetGrammarIndexLevel",
     "GetGrammarIndexResponse200",
     "GetGrammarIndexResponse200Level",

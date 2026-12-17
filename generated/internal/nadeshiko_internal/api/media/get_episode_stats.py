@@ -1,0 +1,197 @@
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.error_403 import Error403
+from ...models.error_404 import Error404
+from ...models.error_503 import Error503
+from ...models.get_episode_stats_response_200 import GetEpisodeStatsResponse200
+from ...types import Response
+
+
+def _get_kwargs(
+    media_public_id: str,
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/v1/media/{media_public_id}/episode-stats".format(
+            media_public_id=quote(str(media_public_id), safe=""),
+        ),
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error403 | Error404 | Error503 | GetEpisodeStatsResponse200 | None:
+    if response.status_code == 200:
+        response_200 = GetEpisodeStatsResponse200.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 403:
+        response_403 = Error403.from_dict(response.json())
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error404.from_dict(response.json())
+
+        return response_404
+
+    if response.status_code == 503:
+        response_503 = Error503.from_dict(response.json())
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error403 | Error404 | Error503 | GetEpisodeStatsResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    media_public_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[Error403 | Error404 | Error503 | GetEpisodeStatsResponse200]:
+    """Figures for every episode of a title, for our own server only
+
+     The episodes page (task 72): for each episode, its segments, length, distinct
+    words, words in all, speaking time, speech speed, average sentence length, and the coverage of a
+    reader who
+    knows our corpus's 1,000 / 3,000 / 5,000 / 10,000 most frequent words, with a
+    difficulty from it. The same for every reader; the frontend server caches it.
+
+    Args:
+        media_public_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error403 | Error404 | Error503 | GetEpisodeStatsResponse200]
+    """
+
+    kwargs = _get_kwargs(
+        media_public_id=media_public_id,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    media_public_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Error403 | Error404 | Error503 | GetEpisodeStatsResponse200 | None:
+    """Figures for every episode of a title, for our own server only
+
+     The episodes page (task 72): for each episode, its segments, length, distinct
+    words, words in all, speaking time, speech speed, average sentence length, and the coverage of a
+    reader who
+    knows our corpus's 1,000 / 3,000 / 5,000 / 10,000 most frequent words, with a
+    difficulty from it. The same for every reader; the frontend server caches it.
+
+    Args:
+        media_public_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error403 | Error404 | Error503 | GetEpisodeStatsResponse200
+    """
+
+    return sync_detailed(
+        media_public_id=media_public_id,
+        client=client,
+    ).parsed
+
+
+async def asyncio_detailed(
+    media_public_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Response[Error403 | Error404 | Error503 | GetEpisodeStatsResponse200]:
+    """Figures for every episode of a title, for our own server only
+
+     The episodes page (task 72): for each episode, its segments, length, distinct
+    words, words in all, speaking time, speech speed, average sentence length, and the coverage of a
+    reader who
+    knows our corpus's 1,000 / 3,000 / 5,000 / 10,000 most frequent words, with a
+    difficulty from it. The same for every reader; the frontend server caches it.
+
+    Args:
+        media_public_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error403 | Error404 | Error503 | GetEpisodeStatsResponse200]
+    """
+
+    kwargs = _get_kwargs(
+        media_public_id=media_public_id,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    media_public_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+) -> Error403 | Error404 | Error503 | GetEpisodeStatsResponse200 | None:
+    """Figures for every episode of a title, for our own server only
+
+     The episodes page (task 72): for each episode, its segments, length, distinct
+    words, words in all, speaking time, speech speed, average sentence length, and the coverage of a
+    reader who
+    knows our corpus's 1,000 / 3,000 / 5,000 / 10,000 most frequent words, with a
+    difficulty from it. The same for every reader; the frontend server caches it.
+
+    Args:
+        media_public_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error403 | Error404 | Error503 | GetEpisodeStatsResponse200
+    """
+
+    return (
+        await asyncio_detailed(
+            media_public_id=media_public_id,
+            client=client,
+        )
+    ).parsed
