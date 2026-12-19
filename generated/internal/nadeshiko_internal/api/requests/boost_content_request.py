@@ -115,7 +115,8 @@ def sync_detailed(
 
      Spends one of this month's boosts on an active request. A boost counts as five votes, is permanent
     and can be
-    given once per request. Patrons get boosts each calendar month (UTC) by Patreon tier.
+    given once per account and request per UTC calendar month. Boosts from different months accumulate.
+    Patrons get boosts each calendar month (UTC) by Patreon tier.
 
     Args:
         request_id (UUID):
@@ -158,7 +159,8 @@ def sync(
 
      Spends one of this month's boosts on an active request. A boost counts as five votes, is permanent
     and can be
-    given once per request. Patrons get boosts each calendar month (UTC) by Patreon tier.
+    given once per account and request per UTC calendar month. Boosts from different months accumulate.
+    Patrons get boosts each calendar month (UTC) by Patreon tier.
 
     Args:
         request_id (UUID):
@@ -188,7 +190,8 @@ async def asyncio_detailed(
 
      Spends one of this month's boosts on an active request. A boost counts as five votes, is permanent
     and can be
-    given once per request. Patrons get boosts each calendar month (UTC) by Patreon tier.
+    given once per account and request per UTC calendar month. Boosts from different months accumulate.
+    Patrons get boosts each calendar month (UTC) by Patreon tier.
 
     Args:
         request_id (UUID):
@@ -229,7 +232,8 @@ async def asyncio(
 
      Spends one of this month's boosts on an active request. A boost counts as five votes, is permanent
     and can be
-    given once per request. Patrons get boosts each calendar month (UTC) by Patreon tier.
+    given once per account and request per UTC calendar month. Boosts from different months accumulate.
+    Patrons get boosts each calendar month (UTC) by Patreon tier.
 
     Args:
         request_id (UUID):

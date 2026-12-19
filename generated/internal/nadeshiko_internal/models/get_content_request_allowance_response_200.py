@@ -28,6 +28,7 @@ class GetContentRequestAllowanceResponse200:
         boosts (GetContentRequestAllowanceResponse200Boosts):
         voted_ids (list[UUID]):
         boosted_ids (list[UUID]):
+        boosted_this_month_ids (list[UUID]): Active requests boosted by this reader in the current UTC calendar month.
         own_ids (list[UUID]): Active requests this reader filed.
     """
 
@@ -39,6 +40,7 @@ class GetContentRequestAllowanceResponse200:
     boosts: GetContentRequestAllowanceResponse200Boosts
     voted_ids: list[UUID]
     boosted_ids: list[UUID]
+    boosted_this_month_ids: list[UUID]
     own_ids: list[UUID]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -66,6 +68,11 @@ class GetContentRequestAllowanceResponse200:
             boosted_ids_item = str(boosted_ids_item_data)
             boosted_ids.append(boosted_ids_item)
 
+        boosted_this_month_ids = []
+        for boosted_this_month_ids_item_data in self.boosted_this_month_ids:
+            boosted_this_month_ids_item = str(boosted_this_month_ids_item_data)
+            boosted_this_month_ids.append(boosted_this_month_ids_item)
+
         own_ids = []
         for own_ids_item_data in self.own_ids:
             own_ids_item = str(own_ids_item_data)
@@ -83,6 +90,7 @@ class GetContentRequestAllowanceResponse200:
                 "boosts": boosts,
                 "votedIds": voted_ids,
                 "boostedIds": boosted_ids,
+                "boostedThisMonthIds": boosted_this_month_ids,
                 "ownIds": own_ids,
             }
         )
@@ -127,6 +135,13 @@ class GetContentRequestAllowanceResponse200:
 
             boosted_ids.append(boosted_ids_item)
 
+        boosted_this_month_ids = []
+        _boosted_this_month_ids = _src.pop("boostedThisMonthIds")
+        for boosted_this_month_ids_item_data in _boosted_this_month_ids:
+            boosted_this_month_ids_item = UUID(boosted_this_month_ids_item_data)
+
+            boosted_this_month_ids.append(boosted_this_month_ids_item)
+
         own_ids = []
         _own_ids = _src.pop("ownIds")
         for own_ids_item_data in _own_ids:
@@ -143,6 +158,7 @@ class GetContentRequestAllowanceResponse200:
             boosts=boosts,
             voted_ids=voted_ids,
             boosted_ids=boosted_ids,
+            boosted_this_month_ids=boosted_this_month_ids,
             own_ids=own_ids,
         )
 
