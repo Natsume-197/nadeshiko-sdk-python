@@ -330,6 +330,7 @@ from .get_grammar_searchable_response_200_points_item import (
 from .get_grammar_searchable_response_200_points_item_level import (
     GetGrammarSearchableResponse200PointsItemLevel,
 )
+from .get_grammar_usage_response_200 import GetGrammarUsageResponse200
 from .get_patreon_connection_response_200 import GetPatreonConnectionResponse200
 from .get_unread_notification_count_response_200 import GetUnreadNotificationCountResponse200
 from .get_user_activity_heatmap_response_200 import GetUserActivityHeatmapResponse200
@@ -435,6 +436,7 @@ from .media_create_request_storage import MediaCreateRequestStorage
 from .media_filter_item import MediaFilterItem
 from .media_global_stats import MediaGlobalStats
 from .media_list_response import MediaListResponse
+from .media_list_response_filters import MediaListResponseFilters
 from .media_search_stats import MediaSearchStats
 from .media_search_stats_episode_hits_item import MediaSearchStatsEpisodeHitsItem
 from .media_season_name import MediaSeasonName
@@ -547,6 +549,8 @@ from .segment_status import SegmentStatus
 from .segment_text_en import SegmentTextEn
 from .segment_text_es import SegmentTextEs
 from .segment_text_ja import SegmentTextJa
+from .segment_text_ja_match_spans_item import SegmentTextJaMatchSpansItem
+from .segment_text_ja_match_spans_item_kind import SegmentTextJaMatchSpansItemKind
 from .segment_update_request import SegmentUpdateRequest
 from .segment_update_request_rating_analysis_type_0 import SegmentUpdateRequestRatingAnalysisType0
 from .segment_update_request_storage import SegmentUpdateRequestStorage
@@ -966,6 +970,7 @@ __all__ = (
     "GetGrammarSearchableResponse200",
     "GetGrammarSearchableResponse200PointsItem",
     "GetGrammarSearchableResponse200PointsItemLevel",
+    "GetGrammarUsageResponse200",
     "GetPatreonConnectionResponse200",
     "GetUnreadNotificationCountResponse200",
     "GetUserActivityHeatmapResponse200",
@@ -1039,6 +1044,7 @@ __all__ = (
     "MediaFilterItem",
     "MediaGlobalStats",
     "MediaListResponse",
+    "MediaListResponseFilters",
     "MediaSearchStats",
     "MediaSearchStatsEpisodeHitsItem",
     "MediaSeasonName",
@@ -1139,6 +1145,8 @@ __all__ = (
     "SegmentTextEn",
     "SegmentTextEs",
     "SegmentTextJa",
+    "SegmentTextJaMatchSpansItem",
+    "SegmentTextJaMatchSpansItemKind",
     "SegmentUpdateRequest",
     "SegmentUpdateRequestRatingAnalysisType0",
     "SegmentUpdateRequestStorage",

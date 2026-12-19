@@ -17,7 +17,7 @@ T = TypeVar("T", bound="ListFamiliarMediaResponse200FamiliarMediaItem")
 class ListFamiliarMediaResponse200FamiliarMediaItem:
     """
     Attributes:
-        media (MediaSummary): Slim media item returned by autocomplete (names + cover only)
+        media (MediaSummary): Slim media item returned by autocomplete with cover and release details
         score (float): Weighted engagement score; ordering key, not a display value.
         anki_count (int):
         play_count (int):

@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.get_episode_words_response_200_words_item_furigana_type_0_item import (
         GetEpisodeWordsResponse200WordsItemFuriganaType0Item,
@@ -32,6 +34,8 @@ class GetEpisodeWordsResponse200WordsItem:
         segments (list[str]): Public ids of up to three segments that show it best, in order.
         first_episode (int):
         series_episodes (int): Episodes of the title that say it.
+        jlpt (int | None | Unset):
+        pos (list[str] | Unset): Dictionary part-of-speech tags across senses.
     """
 
     id: int
@@ -47,6 +51,8 @@ class GetEpisodeWordsResponse200WordsItem:
     segments: list[str]
     first_episode: int
     series_episodes: int
+    jlpt: int | None | Unset = UNSET
+    pos: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -87,6 +93,16 @@ class GetEpisodeWordsResponse200WordsItem:
 
         series_episodes = self.series_episodes
 
+        jlpt: int | None | Unset
+        if isinstance(self.jlpt, Unset):
+            jlpt = UNSET
+        else:
+            jlpt = self.jlpt
+
+        pos: list[str] | Unset = UNSET
+        if not isinstance(self.pos, Unset):
+            pos = self.pos
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -106,6 +122,10 @@ class GetEpisodeWordsResponse200WordsItem:
                 "seriesEpisodes": series_episodes,
             }
         )
+        if jlpt is not UNSET:
+            field_dict["jlpt"] = jlpt
+        if pos is not UNSET:
+            field_dict["pos"] = pos
 
         return field_dict
 
@@ -181,6 +201,17 @@ class GetEpisodeWordsResponse200WordsItem:
 
         series_episodes = _src.pop("seriesEpisodes")
 
+        def _parse_jlpt(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        jlpt = _parse_jlpt(_src.pop("jlpt", UNSET))
+
+        pos = cast(list[str], _src.pop("pos", UNSET))
+
         get_episode_words_response_200_words_item = cls(
             id=id,
             headword=headword,
@@ -195,6 +226,8 @@ class GetEpisodeWordsResponse200WordsItem:
             segments=segments,
             first_episode=first_episode,
             series_episodes=series_episodes,
+            jlpt=jlpt,
+            pos=pos,
         )
 
         get_episode_words_response_200_words_item.additional_properties = _src

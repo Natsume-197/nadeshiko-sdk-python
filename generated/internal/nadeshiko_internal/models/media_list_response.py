@@ -6,10 +6,13 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.cursor_pagination import CursorPagination
     from ..models.media import Media
     from ..models.media_global_stats import MediaGlobalStats
+    from ..models.media_list_response_filters import MediaListResponseFilters
 
 
 T = TypeVar("T", bound="MediaListResponse")
@@ -22,11 +25,13 @@ class MediaListResponse:
         media (list[Media]):
         pagination (CursorPagination): Opaque cursor pagination metadata
         stats (MediaGlobalStats): Global corpus totals across all media
+        filters (MediaListResponseFilters | Unset): Available filter values for the selected category
     """
 
     media: list[Media]
     pagination: CursorPagination
     stats: MediaGlobalStats
+    filters: MediaListResponseFilters | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +44,10 @@ class MediaListResponse:
 
         stats = self.stats.to_dict()
 
+        filters: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.filters, Unset):
+            filters = self.filters.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -48,6 +57,8 @@ class MediaListResponse:
                 "stats": stats,
             }
         )
+        if filters is not UNSET:
+            field_dict["filters"] = filters
 
         return field_dict
 
@@ -56,6 +67,7 @@ class MediaListResponse:
         from ..models.cursor_pagination import CursorPagination  # noqa: PLC0415
         from ..models.media import Media  # noqa: PLC0415
         from ..models.media_global_stats import MediaGlobalStats  # noqa: PLC0415
+        from ..models.media_list_response_filters import MediaListResponseFilters  # noqa: PLC0415
 
         _src = dict(src_dict)
         media = []
@@ -69,10 +81,18 @@ class MediaListResponse:
 
         stats = MediaGlobalStats.from_dict(_src.pop("stats"))
 
+        _filters = _src.pop("filters", UNSET)
+        filters: MediaListResponseFilters | Unset
+        if isinstance(_filters, Unset):
+            filters = UNSET
+        else:
+            filters = MediaListResponseFilters.from_dict(_filters)
+
         media_list_response = cls(
             media=media,
             pagination=pagination,
             stats=stats,
+            filters=filters,
         )
 
         media_list_response.additional_properties = _src

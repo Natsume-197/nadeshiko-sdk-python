@@ -20,6 +20,10 @@ def _get_kwargs(
     take: int | Unset = 20,
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
+    genre: str | Unset = UNSET,
+    year: int | Unset = UNSET,
+    season: str | Unset = UNSET,
+    format_: str | Unset = UNSET,
     query: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -34,6 +38,14 @@ def _get_kwargs(
         json_category = category
 
     params["category"] = json_category
+
+    params["genre"] = genre
+
+    params["year"] = year
+
+    params["season"] = season
+
+    params["format"] = format_
 
     params["query"] = query
 
@@ -104,18 +116,26 @@ def sync_detailed(
     take: int | Unset = 20,
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
+    genre: str | Unset = UNSET,
+    year: int | Unset = UNSET,
+    season: str | Unset = UNSET,
+    format_: str | Unset = UNSET,
     query: str | Unset = UNSET,
 ) -> Response[Error400 | Error401 | Error403 | Error429 | Error500 | MediaListResponse]:
     """List all media
 
      Returns a paginated list of media with full metadata, including cover/banner images, episode counts,
     and genres.
-    Supports filtering by category and text search.
+    Supports filtering by category, genre, release year, season, format and title.
 
     Args:
         take (int | Unset):  Default: 20.
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
+        genre (str | Unset):
+        year (int | Unset):
+        season (str | Unset):
+        format_ (str | Unset):
         query (str | Unset):  Example: steins.
 
     Raises:
@@ -130,6 +150,10 @@ def sync_detailed(
         take=take,
         cursor=cursor,
         category=category,
+        genre=genre,
+        year=year,
+        season=season,
+        format_=format_,
         query=query,
     )
 
@@ -146,18 +170,26 @@ def sync(
     take: int | Unset = 20,
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
+    genre: str | Unset = UNSET,
+    year: int | Unset = UNSET,
+    season: str | Unset = UNSET,
+    format_: str | Unset = UNSET,
     query: str | Unset = UNSET,
 ) -> Error400 | Error401 | Error403 | Error429 | Error500 | MediaListResponse | None:
     """List all media
 
      Returns a paginated list of media with full metadata, including cover/banner images, episode counts,
     and genres.
-    Supports filtering by category and text search.
+    Supports filtering by category, genre, release year, season, format and title.
 
     Args:
         take (int | Unset):  Default: 20.
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
+        genre (str | Unset):
+        year (int | Unset):
+        season (str | Unset):
+        format_ (str | Unset):
         query (str | Unset):  Example: steins.
 
     Raises:
@@ -173,6 +205,10 @@ def sync(
         take=take,
         cursor=cursor,
         category=category,
+        genre=genre,
+        year=year,
+        season=season,
+        format_=format_,
         query=query,
     ).parsed
 
@@ -183,18 +219,26 @@ async def asyncio_detailed(
     take: int | Unset = 20,
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
+    genre: str | Unset = UNSET,
+    year: int | Unset = UNSET,
+    season: str | Unset = UNSET,
+    format_: str | Unset = UNSET,
     query: str | Unset = UNSET,
 ) -> Response[Error400 | Error401 | Error403 | Error429 | Error500 | MediaListResponse]:
     """List all media
 
      Returns a paginated list of media with full metadata, including cover/banner images, episode counts,
     and genres.
-    Supports filtering by category and text search.
+    Supports filtering by category, genre, release year, season, format and title.
 
     Args:
         take (int | Unset):  Default: 20.
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
+        genre (str | Unset):
+        year (int | Unset):
+        season (str | Unset):
+        format_ (str | Unset):
         query (str | Unset):  Example: steins.
 
     Raises:
@@ -209,6 +253,10 @@ async def asyncio_detailed(
         take=take,
         cursor=cursor,
         category=category,
+        genre=genre,
+        year=year,
+        season=season,
+        format_=format_,
         query=query,
     )
 
@@ -223,18 +271,26 @@ async def asyncio(
     take: int | Unset = 20,
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
+    genre: str | Unset = UNSET,
+    year: int | Unset = UNSET,
+    season: str | Unset = UNSET,
+    format_: str | Unset = UNSET,
     query: str | Unset = UNSET,
 ) -> Error400 | Error401 | Error403 | Error429 | Error500 | MediaListResponse | None:
     """List all media
 
      Returns a paginated list of media with full metadata, including cover/banner images, episode counts,
     and genres.
-    Supports filtering by category and text search.
+    Supports filtering by category, genre, release year, season, format and title.
 
     Args:
         take (int | Unset):  Default: 20.
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
+        genre (str | Unset):
+        year (int | Unset):
+        season (str | Unset):
+        format_ (str | Unset):
         query (str | Unset):  Example: steins.
 
     Raises:
@@ -251,6 +307,10 @@ async def asyncio(
             take=take,
             cursor=cursor,
             category=category,
+            genre=genre,
+            year=year,
+            season=season,
+            format_=format_,
             query=query,
         )
     ).parsed

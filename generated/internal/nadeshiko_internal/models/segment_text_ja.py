@@ -6,7 +6,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
+    from ..models.segment_text_ja_match_spans_item import SegmentTextJaMatchSpansItem
     from ..models.token import Token
 
 
@@ -22,11 +25,14 @@ class SegmentTextJa:
             populated on segments returned from a search endpoint.
         tokens (list[Token] | None): Morphological tokens for interactive display. Populated only for segments with
             available POS analysis.
+        match_spans (list[SegmentTextJaMatchSpansItem] | Unset): Japanese search matches for grammar-filtered results.
+            Half-open UTF-16 offsets in content. Word and grammar ranges can overlap.
     """
 
     content: str
     highlight: None | str
     tokens: list[Token] | None
+    match_spans: list[SegmentTextJaMatchSpansItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,6 +51,13 @@ class SegmentTextJa:
         else:
             tokens = self.tokens
 
+        match_spans: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.match_spans, Unset):
+            match_spans = []
+            for match_spans_item_data in self.match_spans:
+                match_spans_item = match_spans_item_data.to_dict()
+                match_spans.append(match_spans_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -54,11 +67,14 @@ class SegmentTextJa:
                 "tokens": tokens,
             }
         )
+        if match_spans is not UNSET:
+            field_dict["matchSpans"] = match_spans
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.segment_text_ja_match_spans_item import SegmentTextJaMatchSpansItem  # noqa: PLC0415
         from ..models.token import Token  # noqa: PLC0415
 
         _src = dict(src_dict)
@@ -91,10 +107,20 @@ class SegmentTextJa:
 
         tokens = _parse_tokens(_src.pop("tokens"))
 
+        _match_spans = _src.pop("matchSpans", UNSET)
+        match_spans: list[SegmentTextJaMatchSpansItem] | Unset = UNSET
+        if _match_spans is not UNSET:
+            match_spans = []
+            for match_spans_item_data in _match_spans:
+                match_spans_item = SegmentTextJaMatchSpansItem.from_dict(match_spans_item_data)
+
+                match_spans.append(match_spans_item)
+
         segment_text_ja = cls(
             content=content,
             highlight=highlight,
             tokens=tokens,
+            match_spans=match_spans,
         )
 
         segment_text_ja.additional_properties = _src
