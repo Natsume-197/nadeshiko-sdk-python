@@ -410,6 +410,9 @@ from .list_familiar_media_response_200_familiar_media_item import (
 )
 from .list_favorite_media_response_200 import ListFavoriteMediaResponse200
 from .list_media_category import ListMediaCategory
+from .list_media_difficulty import ListMediaDifficulty
+from .list_media_length import ListMediaLength
+from .list_media_sort import ListMediaSort
 from .list_my_content_requests_category import ListMyContentRequestsCategory
 from .list_my_content_requests_response_200 import ListMyContentRequestsResponse200
 from .list_my_content_requests_scope import ListMyContentRequestsScope
@@ -1018,6 +1021,9 @@ __all__ = (
     "ListFamiliarMediaResponse200FamiliarMediaItem",
     "ListFavoriteMediaResponse200",
     "ListMediaCategory",
+    "ListMediaDifficulty",
+    "ListMediaLength",
+    "ListMediaSort",
     "ListMyContentRequestsCategory",
     "ListMyContentRequestsResponse200",
     "ListMyContentRequestsScope",

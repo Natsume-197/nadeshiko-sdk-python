@@ -47,6 +47,8 @@ class Media:
         studio (None | str): Animation studio that produced the media Example: J.C.STAFF.
         season_name (MediaSeasonName): Airing season label for the media Example: FALL.
         season_year (int): Airing year for the media Example: 2010.
+        tags (list[str] | Unset): Spoiler-free descriptive tags associated with the media (e.g. from AniList or
+            Audnexus) Example: ['Band', 'Cute Girls Doing Cute Things', 'Female Protagonist'].
         updated_at (datetime.datetime | None | Unset): When this entry was last modified. Distinct from the airing dates
             above,
             which describe the work; this describes the record, and is what the sitemap
@@ -58,6 +60,16 @@ class Media:
         unique_word_count (int | None | Unset): Distinct countable words across active segments Example: 6259.
         avg_sentence_length (float | None | Unset): Average Japanese character length per active segment Example: 16.3.
         avg_difficulty (int | None | Unset): Average estimated difficulty score across active segments Example: 1850.
+        difficulty_score (float | None | Unset): Composite title-level difficulty on a 1.0-10.0 scale combining
+            vocabulary tail, N2/N1 grammar density, sentence length, and lexical richness Example: 6.4.
+        anilist_score (int | None | Unset): AniList average user score (0-100) when available Example: 86.
+        anilist_popularity (int | None | Unset): AniList popularity count (users with this title on their list) when
+            available Example: 142350.
+        chars_per_minute (int | None | Unset): Average Japanese characters spoken per minute of dialogue Example: 342.
+        speech_speed (int | None | Unset): Relative speaking speed on a 1-10 scale compared against other titles in the
+            same category Example: 6.
+        duration_ms (int | None | Unset): Total runtime duration in milliseconds across all episodes/chapters when
+            available Example: 34560000.
         description (None | str | Unset): Short synopsis or description of the media Example: A slice-of-life comedy
             following the daily adventures of a five-year-old girl..
     """
@@ -81,12 +93,19 @@ class Media:
     studio: None | str
     season_name: MediaSeasonName
     season_year: int
+    tags: list[str] | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     character_count: int | None | Unset = UNSET
     word_count: int | None | Unset = UNSET
     unique_word_count: int | None | Unset = UNSET
     avg_sentence_length: float | None | Unset = UNSET
     avg_difficulty: int | None | Unset = UNSET
+    difficulty_score: float | None | Unset = UNSET
+    anilist_score: int | None | Unset = UNSET
+    anilist_popularity: int | None | Unset = UNSET
+    chars_per_minute: int | None | Unset = UNSET
+    speech_speed: int | None | Unset = UNSET
+    duration_ms: int | None | Unset = UNSET
     description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -134,6 +153,10 @@ class Media:
 
         season_year = self.season_year
 
+        tags: list[str] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags
+
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
             updated_at = UNSET
@@ -172,6 +195,42 @@ class Media:
         else:
             avg_difficulty = self.avg_difficulty
 
+        difficulty_score: float | None | Unset
+        if isinstance(self.difficulty_score, Unset):
+            difficulty_score = UNSET
+        else:
+            difficulty_score = self.difficulty_score
+
+        anilist_score: int | None | Unset
+        if isinstance(self.anilist_score, Unset):
+            anilist_score = UNSET
+        else:
+            anilist_score = self.anilist_score
+
+        anilist_popularity: int | None | Unset
+        if isinstance(self.anilist_popularity, Unset):
+            anilist_popularity = UNSET
+        else:
+            anilist_popularity = self.anilist_popularity
+
+        chars_per_minute: int | None | Unset
+        if isinstance(self.chars_per_minute, Unset):
+            chars_per_minute = UNSET
+        else:
+            chars_per_minute = self.chars_per_minute
+
+        speech_speed: int | None | Unset
+        if isinstance(self.speech_speed, Unset):
+            speech_speed = UNSET
+        else:
+            speech_speed = self.speech_speed
+
+        duration_ms: int | None | Unset
+        if isinstance(self.duration_ms, Unset):
+            duration_ms = UNSET
+        else:
+            duration_ms = self.duration_ms
+
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
@@ -203,6 +262,8 @@ class Media:
                 "seasonYear": season_year,
             }
         )
+        if tags is not UNSET:
+            field_dict["tags"] = tags
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
         if character_count is not UNSET:
@@ -215,6 +276,18 @@ class Media:
             field_dict["avgSentenceLength"] = avg_sentence_length
         if avg_difficulty is not UNSET:
             field_dict["avgDifficulty"] = avg_difficulty
+        if difficulty_score is not UNSET:
+            field_dict["difficultyScore"] = difficulty_score
+        if anilist_score is not UNSET:
+            field_dict["anilistScore"] = anilist_score
+        if anilist_popularity is not UNSET:
+            field_dict["anilistPopularity"] = anilist_popularity
+        if chars_per_minute is not UNSET:
+            field_dict["charsPerMinute"] = chars_per_minute
+        if speech_speed is not UNSET:
+            field_dict["speechSpeed"] = speech_speed
+        if duration_ms is not UNSET:
+            field_dict["durationMs"] = duration_ms
         if description is not UNSET:
             field_dict["description"] = description
 
@@ -281,6 +354,8 @@ class Media:
 
         season_year = _src.pop("seasonYear")
 
+        tags = cast(list[str], _src.pop("tags", UNSET))
+
         def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -343,6 +418,60 @@ class Media:
 
         avg_difficulty = _parse_avg_difficulty(_src.pop("avgDifficulty", UNSET))
 
+        def _parse_difficulty_score(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        difficulty_score = _parse_difficulty_score(_src.pop("difficultyScore", UNSET))
+
+        def _parse_anilist_score(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        anilist_score = _parse_anilist_score(_src.pop("anilistScore", UNSET))
+
+        def _parse_anilist_popularity(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        anilist_popularity = _parse_anilist_popularity(_src.pop("anilistPopularity", UNSET))
+
+        def _parse_chars_per_minute(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        chars_per_minute = _parse_chars_per_minute(_src.pop("charsPerMinute", UNSET))
+
+        def _parse_speech_speed(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        speech_speed = _parse_speech_speed(_src.pop("speechSpeed", UNSET))
+
+        def _parse_duration_ms(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        duration_ms = _parse_duration_ms(_src.pop("durationMs", UNSET))
+
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -372,12 +501,19 @@ class Media:
             studio=studio,
             season_name=season_name,
             season_year=season_year,
+            tags=tags,
             updated_at=updated_at,
             character_count=character_count,
             word_count=word_count,
             unique_word_count=unique_word_count,
             avg_sentence_length=avg_sentence_length,
             avg_difficulty=avg_difficulty,
+            difficulty_score=difficulty_score,
+            anilist_score=anilist_score,
+            anilist_popularity=anilist_popularity,
+            chars_per_minute=chars_per_minute,
+            speech_speed=speech_speed,
+            duration_ms=duration_ms,
             description=description,
         )
 

@@ -11,6 +11,9 @@ from ...models.error_403 import Error403
 from ...models.error_429 import Error429
 from ...models.error_500 import Error500
 from ...models.list_media_category import ListMediaCategory
+from ...models.list_media_difficulty import ListMediaDifficulty
+from ...models.list_media_length import ListMediaLength
+from ...models.list_media_sort import ListMediaSort
 from ...models.media_list_response import MediaListResponse
 from ...types import UNSET, Response, Unset
 
@@ -21,6 +24,11 @@ def _get_kwargs(
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
     genre: str | Unset = UNSET,
+    tag: str | Unset = UNSET,
+    studio: str | Unset = UNSET,
+    difficulty: ListMediaDifficulty | Unset = UNSET,
+    length: ListMediaLength | Unset = UNSET,
+    sort: ListMediaSort | Unset = UNSET,
     year: int | Unset = UNSET,
     season: str | Unset = UNSET,
     format_: str | Unset = UNSET,
@@ -40,6 +48,28 @@ def _get_kwargs(
     params["category"] = json_category
 
     params["genre"] = genre
+
+    params["tag"] = tag
+
+    params["studio"] = studio
+
+    json_difficulty: str | Unset = UNSET
+    if not isinstance(difficulty, Unset):
+        json_difficulty = difficulty
+
+    params["difficulty"] = json_difficulty
+
+    json_length: str | Unset = UNSET
+    if not isinstance(length, Unset):
+        json_length = length
+
+    params["length"] = json_length
+
+    json_sort: str | Unset = UNSET
+    if not isinstance(sort, Unset):
+        json_sort = sort
+
+    params["sort"] = json_sort
 
     params["year"] = year
 
@@ -117,6 +147,11 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
     genre: str | Unset = UNSET,
+    tag: str | Unset = UNSET,
+    studio: str | Unset = UNSET,
+    difficulty: ListMediaDifficulty | Unset = UNSET,
+    length: ListMediaLength | Unset = UNSET,
+    sort: ListMediaSort | Unset = UNSET,
     year: int | Unset = UNSET,
     season: str | Unset = UNSET,
     format_: str | Unset = UNSET,
@@ -133,6 +168,11 @@ def sync_detailed(
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
         genre (str | Unset):
+        tag (str | Unset):
+        studio (str | Unset):
+        difficulty (ListMediaDifficulty | Unset):
+        length (ListMediaLength | Unset):
+        sort (ListMediaSort | Unset):
         year (int | Unset):
         season (str | Unset):
         format_ (str | Unset):
@@ -151,6 +191,11 @@ def sync_detailed(
         cursor=cursor,
         category=category,
         genre=genre,
+        tag=tag,
+        studio=studio,
+        difficulty=difficulty,
+        length=length,
+        sort=sort,
         year=year,
         season=season,
         format_=format_,
@@ -171,6 +216,11 @@ def sync(
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
     genre: str | Unset = UNSET,
+    tag: str | Unset = UNSET,
+    studio: str | Unset = UNSET,
+    difficulty: ListMediaDifficulty | Unset = UNSET,
+    length: ListMediaLength | Unset = UNSET,
+    sort: ListMediaSort | Unset = UNSET,
     year: int | Unset = UNSET,
     season: str | Unset = UNSET,
     format_: str | Unset = UNSET,
@@ -187,6 +237,11 @@ def sync(
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
         genre (str | Unset):
+        tag (str | Unset):
+        studio (str | Unset):
+        difficulty (ListMediaDifficulty | Unset):
+        length (ListMediaLength | Unset):
+        sort (ListMediaSort | Unset):
         year (int | Unset):
         season (str | Unset):
         format_ (str | Unset):
@@ -206,6 +261,11 @@ def sync(
         cursor=cursor,
         category=category,
         genre=genre,
+        tag=tag,
+        studio=studio,
+        difficulty=difficulty,
+        length=length,
+        sort=sort,
         year=year,
         season=season,
         format_=format_,
@@ -220,6 +280,11 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
     genre: str | Unset = UNSET,
+    tag: str | Unset = UNSET,
+    studio: str | Unset = UNSET,
+    difficulty: ListMediaDifficulty | Unset = UNSET,
+    length: ListMediaLength | Unset = UNSET,
+    sort: ListMediaSort | Unset = UNSET,
     year: int | Unset = UNSET,
     season: str | Unset = UNSET,
     format_: str | Unset = UNSET,
@@ -236,6 +301,11 @@ async def asyncio_detailed(
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
         genre (str | Unset):
+        tag (str | Unset):
+        studio (str | Unset):
+        difficulty (ListMediaDifficulty | Unset):
+        length (ListMediaLength | Unset):
+        sort (ListMediaSort | Unset):
         year (int | Unset):
         season (str | Unset):
         format_ (str | Unset):
@@ -254,6 +324,11 @@ async def asyncio_detailed(
         cursor=cursor,
         category=category,
         genre=genre,
+        tag=tag,
+        studio=studio,
+        difficulty=difficulty,
+        length=length,
+        sort=sort,
         year=year,
         season=season,
         format_=format_,
@@ -272,6 +347,11 @@ async def asyncio(
     cursor: str | Unset = UNSET,
     category: ListMediaCategory | Unset = UNSET,
     genre: str | Unset = UNSET,
+    tag: str | Unset = UNSET,
+    studio: str | Unset = UNSET,
+    difficulty: ListMediaDifficulty | Unset = UNSET,
+    length: ListMediaLength | Unset = UNSET,
+    sort: ListMediaSort | Unset = UNSET,
     year: int | Unset = UNSET,
     season: str | Unset = UNSET,
     format_: str | Unset = UNSET,
@@ -288,6 +368,11 @@ async def asyncio(
         cursor (str | Unset):
         category (ListMediaCategory | Unset):  Example: ANIME.
         genre (str | Unset):
+        tag (str | Unset):
+        studio (str | Unset):
+        difficulty (ListMediaDifficulty | Unset):
+        length (ListMediaLength | Unset):
+        sort (ListMediaSort | Unset):
         year (int | Unset):
         season (str | Unset):
         format_ (str | Unset):
@@ -308,6 +393,11 @@ async def asyncio(
             cursor=cursor,
             category=category,
             genre=genre,
+            tag=tag,
+            studio=studio,
+            difficulty=difficulty,
+            length=length,
+            sort=sort,
             year=year,
             season=season,
             format_=format_,

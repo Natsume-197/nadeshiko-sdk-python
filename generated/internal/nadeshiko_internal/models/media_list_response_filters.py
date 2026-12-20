@@ -15,12 +15,16 @@ class MediaListResponseFilters:
 
     Attributes:
         genres (list[str]):
+        tags (list[str]):
+        studios (list[str]):
         years (list[int]):
         seasons (list[str]):
         formats (list[str]):
     """
 
     genres: list[str]
+    tags: list[str]
+    studios: list[str]
     years: list[int]
     seasons: list[str]
     formats: list[str]
@@ -28,6 +32,10 @@ class MediaListResponseFilters:
 
     def to_dict(self) -> dict[str, Any]:
         genres = self.genres
+
+        tags = self.tags
+
+        studios = self.studios
 
         years = self.years
 
@@ -40,6 +48,8 @@ class MediaListResponseFilters:
         field_dict.update(
             {
                 "genres": genres,
+                "tags": tags,
+                "studios": studios,
                 "years": years,
                 "seasons": seasons,
                 "formats": formats,
@@ -53,6 +63,10 @@ class MediaListResponseFilters:
         _src = dict(src_dict)
         genres = cast(list[str], _src.pop("genres"))
 
+        tags = cast(list[str], _src.pop("tags"))
+
+        studios = cast(list[str], _src.pop("studios"))
+
         years = cast(list[int], _src.pop("years"))
 
         seasons = cast(list[str], _src.pop("seasons"))
@@ -61,6 +75,8 @@ class MediaListResponseFilters:
 
         media_list_response_filters = cls(
             genres=genres,
+            tags=tags,
+            studios=studios,
             years=years,
             seasons=seasons,
             formats=formats,
