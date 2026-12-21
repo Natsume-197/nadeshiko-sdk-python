@@ -142,6 +142,9 @@ from .dictionary_candidate_entries_item_senses_item_definitions_item import (
 from .dictionary_candidate_entries_item_senses_item_definitions_item_lang import (
     DictionaryCandidateEntriesItemSensesItemDefinitionsItemLang,
 )
+from .dictionary_candidate_entries_item_senses_item_examples_item import (
+    DictionaryCandidateEntriesItemSensesItemExamplesItem,
+)
 from .dictionary_candidate_entries_item_senses_item_see_also_item import (
     DictionaryCandidateEntriesItemSensesItemSeeAlsoItem,
 )
@@ -845,6 +848,7 @@ __all__ = (
     "DictionaryCandidateEntriesItemSensesItemAntonymsItem",
     "DictionaryCandidateEntriesItemSensesItemDefinitionsItem",
     "DictionaryCandidateEntriesItemSensesItemDefinitionsItemLang",
+    "DictionaryCandidateEntriesItemSensesItemExamplesItem",
     "DictionaryCandidateEntriesItemSensesItemSeeAlsoItem",
     "DictionaryCandidateEntriesItemSensesItemTagsItem",
     "DictionaryCandidateEntriesItemSensesItemTagsItemCategory",

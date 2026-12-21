@@ -15,6 +15,9 @@ if TYPE_CHECKING:
     from ..models.dictionary_candidate_entries_item_senses_item_definitions_item import (
         DictionaryCandidateEntriesItemSensesItemDefinitionsItem,
     )
+    from ..models.dictionary_candidate_entries_item_senses_item_examples_item import (
+        DictionaryCandidateEntriesItemSensesItemExamplesItem,
+    )
     from ..models.dictionary_candidate_entries_item_senses_item_see_also_item import (
         DictionaryCandidateEntriesItemSensesItemSeeAlsoItem,
     )
@@ -38,6 +41,8 @@ class DictionaryCandidateEntriesItemSensesItem:
             entries for this sense (e.g. 彼氏 for 彼女).
         antonyms (list[DictionaryCandidateEntriesItemSensesItemAntonymsItem] | Unset): Antonym cross-referenced JMdict
             entries for this sense.
+        examples (list[DictionaryCandidateEntriesItemSensesItemExamplesItem] | Unset): Short example sentences for this
+            sense (from JMdict/Tatoeba).
     """
 
     position: int
@@ -46,6 +51,7 @@ class DictionaryCandidateEntriesItemSensesItem:
     notes: list[str] | Unset = UNSET
     see_also: list[DictionaryCandidateEntriesItemSensesItemSeeAlsoItem] | Unset = UNSET
     antonyms: list[DictionaryCandidateEntriesItemSensesItemAntonymsItem] | Unset = UNSET
+    examples: list[DictionaryCandidateEntriesItemSensesItemExamplesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,6 +85,13 @@ class DictionaryCandidateEntriesItemSensesItem:
                 antonyms_item = antonyms_item_data.to_dict()
                 antonyms.append(antonyms_item)
 
+        examples: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.examples, Unset):
+            examples = []
+            for examples_item_data in self.examples:
+                examples_item = examples_item_data.to_dict()
+                examples.append(examples_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -94,6 +107,8 @@ class DictionaryCandidateEntriesItemSensesItem:
             field_dict["seeAlso"] = see_also
         if antonyms is not UNSET:
             field_dict["antonyms"] = antonyms
+        if examples is not UNSET:
+            field_dict["examples"] = examples
 
         return field_dict
 
@@ -104,6 +119,9 @@ class DictionaryCandidateEntriesItemSensesItem:
         )
         from ..models.dictionary_candidate_entries_item_senses_item_definitions_item import (
             DictionaryCandidateEntriesItemSensesItemDefinitionsItem,  # noqa: PLC0415
+        )
+        from ..models.dictionary_candidate_entries_item_senses_item_examples_item import (
+            DictionaryCandidateEntriesItemSensesItemExamplesItem,  # noqa: PLC0415
         )
         from ..models.dictionary_candidate_entries_item_senses_item_see_also_item import (
             DictionaryCandidateEntriesItemSensesItemSeeAlsoItem,  # noqa: PLC0415
@@ -155,6 +173,17 @@ class DictionaryCandidateEntriesItemSensesItem:
 
                 antonyms.append(antonyms_item)
 
+        _examples = _src.pop("examples", UNSET)
+        examples: list[DictionaryCandidateEntriesItemSensesItemExamplesItem] | Unset = UNSET
+        if _examples is not UNSET:
+            examples = []
+            for examples_item_data in _examples:
+                examples_item = DictionaryCandidateEntriesItemSensesItemExamplesItem.from_dict(
+                    examples_item_data
+                )
+
+                examples.append(examples_item)
+
         dictionary_candidate_entries_item_senses_item = cls(
             position=position,
             definitions=definitions,
@@ -162,6 +191,7 @@ class DictionaryCandidateEntriesItemSensesItem:
             notes=notes,
             see_also=see_also,
             antonyms=antonyms,
+            examples=examples,
         )
 
         dictionary_candidate_entries_item_senses_item.additional_properties = _src
