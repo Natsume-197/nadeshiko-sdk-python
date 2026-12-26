@@ -120,6 +120,7 @@ OPERATIONS: tuple[OperationMetadata, ...] = (
     OperationMetadata(name="mark_notifications_read", module_path=".api.notifications.mark_notifications_read", paginated=False, doc="Mark notifications as read"),
     OperationMetadata(name="merge_admin_content_request", module_path=".api.admin.merge_admin_content_request", paginated=False, doc="Merge a duplicate request into another"),
     OperationMetadata(name="moderate_episode_segments", module_path=".api.media.moderate_episode_segments", paginated=False, doc="Apply a moderation action to every segment in an episode"),
+    OperationMetadata(name="parse_dictionary_sentence", module_path=".api.search.parse_dictionary_sentence", paginated=False, doc="The words of a sentence, for our own server only"),
     OperationMetadata(name="preview_admin_email_template", module_path=".api.admin.preview_admin_email_template", paginated=False, doc="Render a live HTML preview for an email template and optionally send a [TEST] email"),
     OperationMetadata(name="preview_content_request", module_path=".api.requests.preview_content_request", paginated=False, doc="Preview a request link"),
     OperationMetadata(name="refresh_admin_patreon_connection", module_path=".api.admin.refresh_admin_patreon_connection", paginated=False, doc="Force a live Patreon membership refresh for one user"),

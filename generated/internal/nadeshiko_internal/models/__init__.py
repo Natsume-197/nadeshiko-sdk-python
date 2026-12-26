@@ -458,6 +458,8 @@ from .moderate_episode_segments_request_action import ModerateEpisodeSegmentsReq
 from .notification import Notification
 from .notification_kind import NotificationKind
 from .notification_payload import NotificationPayload
+from .parse_dictionary_sentence_body import ParseDictionarySentenceBody
+from .parse_dictionary_sentence_response_200 import ParseDictionarySentenceResponse200
 from .patreon_connection import PatreonConnection
 from .poll import Poll
 from .poll_audience import PollAudience
@@ -581,6 +583,10 @@ from .send_admin_notification_broadcast_response_201_kind import (
 from .send_admin_notification_broadcast_response_201_status import (
     SendAdminNotificationBroadcastResponse201Status,
 )
+from .sentence_token import SentenceToken
+from .sentence_token_f_item import SentenceTokenFItem
+from .sentence_token_inflection import SentenceTokenInflection
+from .sentence_token_parts_item import SentenceTokenPartsItem
 from .set_word_watch_body import SetWordWatchBody
 from .set_word_watch_body_match_mode import SetWordWatchBodyMatchMode
 from .set_word_watch_body_mode import SetWordWatchBodyMode
@@ -1070,6 +1076,8 @@ __all__ = (
     "Notification",
     "NotificationKind",
     "NotificationPayload",
+    "ParseDictionarySentenceBody",
+    "ParseDictionarySentenceResponse200",
     "PatreonConnection",
     "Poll",
     "PollAudience",
@@ -1171,6 +1179,10 @@ __all__ = (
     "SendAdminNotificationBroadcastResponse201Audience",
     "SendAdminNotificationBroadcastResponse201Kind",
     "SendAdminNotificationBroadcastResponse201Status",
+    "SentenceToken",
+    "SentenceTokenFItem",
+    "SentenceTokenInflection",
+    "SentenceTokenPartsItem",
     "SetWordWatchBody",
     "SetWordWatchBodyMatchMode",
     "SetWordWatchBodyMode",
