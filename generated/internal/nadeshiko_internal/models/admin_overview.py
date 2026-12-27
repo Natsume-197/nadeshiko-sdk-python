@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
+    from ..models.admin_overview_anki import AdminOverviewAnki
     from ..models.admin_overview_announcement import AdminOverviewAnnouncement
     from ..models.admin_overview_emails import AdminOverviewEmails
     from ..models.admin_overview_feedback import AdminOverviewFeedback
@@ -28,6 +29,7 @@ class AdminOverview:
         announcement (AdminOverviewAnnouncement):
         emails (AdminOverviewEmails):
         feedback (AdminOverviewFeedback):
+        anki (AdminOverviewAnki):
     """
 
     reports: AdminOverviewReports
@@ -36,6 +38,7 @@ class AdminOverview:
     announcement: AdminOverviewAnnouncement
     emails: AdminOverviewEmails
     feedback: AdminOverviewFeedback
+    anki: AdminOverviewAnki
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +54,8 @@ class AdminOverview:
 
         feedback = self.feedback.to_dict()
 
+        anki = self.anki.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -61,6 +66,7 @@ class AdminOverview:
                 "announcement": announcement,
                 "emails": emails,
                 "feedback": feedback,
+                "anki": anki,
             }
         )
 
@@ -68,6 +74,7 @@ class AdminOverview:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.admin_overview_anki import AdminOverviewAnki  # noqa: PLC0415
         from ..models.admin_overview_announcement import AdminOverviewAnnouncement  # noqa: PLC0415
         from ..models.admin_overview_emails import AdminOverviewEmails  # noqa: PLC0415
         from ..models.admin_overview_feedback import AdminOverviewFeedback  # noqa: PLC0415
@@ -88,6 +95,8 @@ class AdminOverview:
 
         feedback = AdminOverviewFeedback.from_dict(_src.pop("feedback"))
 
+        anki = AdminOverviewAnki.from_dict(_src.pop("anki"))
+
         admin_overview = cls(
             reports=reports,
             requests=requests,
@@ -95,6 +104,7 @@ class AdminOverview:
             announcement=announcement,
             emails=emails,
             feedback=feedback,
+            anki=anki,
         )
 
         admin_overview.additional_properties = _src

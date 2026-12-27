@@ -27,6 +27,8 @@ class Notification:
             `word-digest`: new sentences for followed words this week.
             `request-update`: a content request the reader backed changed status.
             `report-resolved`: one or more of the reader's sentence reports were fixed.
+            `study-reminder`: words wait for review today, with how many and about how long unless the reader is coming
+            back.
             `site-announcement`: official release or site-wide announcement (pinned until read).
             `admin-message`: direct official message from an admin (pinned until read).
         payload (NotificationPayload):

@@ -28,8 +28,8 @@ class GetEmailPreferencesByTokenResponse200:
         enabled (bool): The master switch. False means nothing below is sent.
         categories (GetEmailPreferencesByTokenResponse200Categories): Each category the reader can hold separately.
             Absent from
-            storage means "follow the master", which is resolved here so
-            the page never has to reason about it.
+            storage means "follow the master" (for `study`, no), which is
+            resolved here so the page never has to reason about it.
         category (GetEmailPreferencesByTokenResponse200Category | Unset): Which category the email carrying this token
             belonged to, when
             it named one. The page highlights it, because that is the one

@@ -25,6 +25,7 @@ class UpdateEmailPreferencesByTokenBody:
         updates (bool | Unset):
         requests (bool | Unset):
         words (bool | Unset):
+        study (bool | Unset):
     """
 
     token: str
@@ -34,6 +35,7 @@ class UpdateEmailPreferencesByTokenBody:
     updates: bool | Unset = UNSET
     requests: bool | Unset = UNSET
     words: bool | Unset = UNSET
+    study: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,6 +52,8 @@ class UpdateEmailPreferencesByTokenBody:
         requests = self.requests
 
         words = self.words
+
+        study = self.study
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,6 +74,8 @@ class UpdateEmailPreferencesByTokenBody:
             field_dict["requests"] = requests
         if words is not UNSET:
             field_dict["words"] = words
+        if study is not UNSET:
+            field_dict["study"] = study
 
         return field_dict
 
@@ -90,6 +96,8 @@ class UpdateEmailPreferencesByTokenBody:
 
         words = _src.pop("words", UNSET)
 
+        study = _src.pop("study", UNSET)
+
         update_email_preferences_by_token_body = cls(
             token=token,
             enabled=enabled,
@@ -98,6 +106,7 @@ class UpdateEmailPreferencesByTokenBody:
             updates=updates,
             requests=requests,
             words=words,
+            study=study,
         )
 
         update_email_preferences_by_token_body.additional_properties = _src

@@ -38,6 +38,8 @@ class UserPreferencesProductEmails:
             words (bool | Unset): Word alerts by email: a watched word first appearing, and the weekly
                 digest of new sentences for followed words. Absent means follow
                 `enabled`.
+            study (bool | Unset): The daily review reminder by email. The one the reader has to ask for:
+                absent means no.
     """
 
     enabled: bool | Unset = UNSET
@@ -46,6 +48,7 @@ class UserPreferencesProductEmails:
     updates: bool | Unset = UNSET
     requests: bool | Unset = UNSET
     words: bool | Unset = UNSET
+    study: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,6 +63,8 @@ class UserPreferencesProductEmails:
         requests = self.requests
 
         words = self.words
+
+        study = self.study
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -76,6 +81,8 @@ class UserPreferencesProductEmails:
             field_dict["requests"] = requests
         if words is not UNSET:
             field_dict["words"] = words
+        if study is not UNSET:
+            field_dict["study"] = study
 
         return field_dict
 
@@ -94,6 +101,8 @@ class UserPreferencesProductEmails:
 
         words = _src.pop("words", UNSET)
 
+        study = _src.pop("study", UNSET)
+
         user_preferences_product_emails = cls(
             enabled=enabled,
             recap=recap,
@@ -101,6 +110,7 @@ class UserPreferencesProductEmails:
             updates=updates,
             requests=requests,
             words=words,
+            study=study,
         )
 
         user_preferences_product_emails.additional_properties = _src

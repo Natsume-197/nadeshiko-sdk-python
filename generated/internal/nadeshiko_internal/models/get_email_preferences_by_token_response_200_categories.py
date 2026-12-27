@@ -12,8 +12,8 @@ T = TypeVar("T", bound="GetEmailPreferencesByTokenResponse200Categories")
 @_attrs_define
 class GetEmailPreferencesByTokenResponse200Categories:
     """Each category the reader can hold separately. Absent from
-    storage means "follow the master", which is resolved here so
-    the page never has to reason about it.
+    storage means "follow the master" (for `study`, no), which is
+    resolved here so the page never has to reason about it.
 
         Attributes:
             recap (bool):
@@ -21,6 +21,7 @@ class GetEmailPreferencesByTokenResponse200Categories:
             updates (bool):
             requests (bool):
             words (bool):
+            study (bool):
     """
 
     recap: bool
@@ -28,6 +29,7 @@ class GetEmailPreferencesByTokenResponse200Categories:
     updates: bool
     requests: bool
     words: bool
+    study: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,6 +43,8 @@ class GetEmailPreferencesByTokenResponse200Categories:
 
         words = self.words
 
+        study = self.study
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -50,6 +54,7 @@ class GetEmailPreferencesByTokenResponse200Categories:
                 "updates": updates,
                 "requests": requests,
                 "words": words,
+                "study": study,
             }
         )
 
@@ -68,12 +73,15 @@ class GetEmailPreferencesByTokenResponse200Categories:
 
         words = _src.pop("words")
 
+        study = _src.pop("study")
+
         get_email_preferences_by_token_response_200_categories = cls(
             recap=recap,
             checkins=checkins,
             updates=updates,
             requests=requests,
             words=words,
+            study=study,
         )
 
         get_email_preferences_by_token_response_200_categories.additional_properties = _src

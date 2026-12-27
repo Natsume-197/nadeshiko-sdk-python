@@ -1,7 +1,7 @@
 from typing import Literal
 
 GetEmailPreferencesByTokenResponse200Category = Literal[
-    "checkins", "recap", "requests", "updates", "words"
+    "checkins", "recap", "requests", "study", "updates", "words"
 ]
 
 GET_EMAIL_PREFERENCES_BY_TOKEN_RESPONSE_200_CATEGORY_VALUES: set[
@@ -10,6 +10,7 @@ GET_EMAIL_PREFERENCES_BY_TOKEN_RESPONSE_200_CATEGORY_VALUES: set[
     "checkins",
     "recap",
     "requests",
+    "study",
     "updates",
     "words",
 }

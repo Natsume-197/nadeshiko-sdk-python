@@ -20,11 +20,13 @@ class UserPreferencesSiteNotifications:
             words (bool | Unset):
             requests (bool | Unset):
             reports (bool | Unset):
+            study (bool | Unset):
     """
 
     words: bool | Unset = UNSET
     requests: bool | Unset = UNSET
     reports: bool | Unset = UNSET
+    study: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,6 +35,8 @@ class UserPreferencesSiteNotifications:
         requests = self.requests
 
         reports = self.reports
+
+        study = self.study
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -43,6 +47,8 @@ class UserPreferencesSiteNotifications:
             field_dict["requests"] = requests
         if reports is not UNSET:
             field_dict["reports"] = reports
+        if study is not UNSET:
+            field_dict["study"] = study
 
         return field_dict
 
@@ -55,10 +61,13 @@ class UserPreferencesSiteNotifications:
 
         reports = _src.pop("reports", UNSET)
 
+        study = _src.pop("study", UNSET)
+
         user_preferences_site_notifications = cls(
             words=words,
             requests=requests,
             reports=reports,
+            study=study,
         )
 
         user_preferences_site_notifications.additional_properties = _src

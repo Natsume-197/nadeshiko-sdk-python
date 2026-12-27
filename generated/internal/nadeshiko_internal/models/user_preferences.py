@@ -27,6 +27,7 @@ from ..models.user_preferences_translation_languages_item import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.user_preferences_anki_addon import UserPreferencesAnkiAddon
     from ..models.user_preferences_anki_profiles_item import UserPreferencesAnkiProfilesItem
     from ..models.user_preferences_content_rating_preferences import (
         UserPreferencesContentRatingPreferences,
@@ -63,6 +64,9 @@ class UserPreferences:
             sentence. A group rather than a loose key so the settings that follow it have somewhere to live.
         search_history (UserPreferencesSearchHistory | Unset):
         anki_profiles (list[UserPreferencesAnkiProfilesItem] | Unset):
+        anki_addon (UserPreferencesAnkiAddon | Unset): What a linked Anki (the add-on) keeps up to date by itself: the
+            reader's
+            words, and the answers of the words they also study here. Absent means both.
         default_search_category (UserPreferencesDefaultSearchCategory | Unset): Category tab a search opens on when the
             URL names none. `ALL` -- the value
             assumed when unset -- searches every category the user still has visible.
@@ -166,6 +170,7 @@ class UserPreferences:
     word_popup: UserPreferencesWordPopup | Unset = UNSET
     search_history: UserPreferencesSearchHistory | Unset = UNSET
     anki_profiles: list[UserPreferencesAnkiProfilesItem] | Unset = UNSET
+    anki_addon: UserPreferencesAnkiAddon | Unset = UNSET
     default_search_category: UserPreferencesDefaultSearchCategory | Unset = UNSET
     media_card_default: UserPreferencesMediaCardDefault | Unset = UNSET
     hidden_categories: list[Category] | Unset = UNSET
@@ -214,6 +219,10 @@ class UserPreferences:
             for anki_profiles_item_data in self.anki_profiles:
                 anki_profiles_item = anki_profiles_item_data.to_dict()
                 anki_profiles.append(anki_profiles_item)
+
+        anki_addon: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.anki_addon, Unset):
+            anki_addon = self.anki_addon.to_dict()
 
         default_search_category: str | Unset = UNSET
         if not isinstance(self.default_search_category, Unset):
@@ -285,6 +294,8 @@ class UserPreferences:
             field_dict["searchHistory"] = search_history
         if anki_profiles is not UNSET:
             field_dict["ankiProfiles"] = anki_profiles
+        if anki_addon is not UNSET:
+            field_dict["ankiAddon"] = anki_addon
         if default_search_category is not UNSET:
             field_dict["defaultSearchCategory"] = default_search_category
         if media_card_default is not UNSET:
@@ -310,6 +321,7 @@ class UserPreferences:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.user_preferences_anki_addon import UserPreferencesAnkiAddon  # noqa: PLC0415
         from ..models.user_preferences_anki_profiles_item import UserPreferencesAnkiProfilesItem  # noqa: PLC0415
         from ..models.user_preferences_content_rating_preferences import (
             UserPreferencesContentRatingPreferences,  # noqa: PLC0415
@@ -389,6 +401,13 @@ class UserPreferences:
                 )
 
                 anki_profiles.append(anki_profiles_item)
+
+        _anki_addon = _src.pop("ankiAddon", UNSET)
+        anki_addon: UserPreferencesAnkiAddon | Unset
+        if isinstance(_anki_addon, Unset):
+            anki_addon = UNSET
+        else:
+            anki_addon = UserPreferencesAnkiAddon.from_dict(_anki_addon)
 
         _default_search_category = _src.pop("defaultSearchCategory", UNSET)
         default_search_category: UserPreferencesDefaultSearchCategory | Unset
@@ -488,6 +507,7 @@ class UserPreferences:
             word_popup=word_popup,
             search_history=search_history,
             anki_profiles=anki_profiles,
+            anki_addon=anki_addon,
             default_search_category=default_search_category,
             media_card_default=media_card_default,
             hidden_categories=hidden_categories,

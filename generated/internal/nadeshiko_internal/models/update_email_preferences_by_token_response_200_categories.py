@@ -18,6 +18,7 @@ class UpdateEmailPreferencesByTokenResponse200Categories:
         updates (bool):
         requests (bool):
         words (bool):
+        study (bool):
     """
 
     recap: bool
@@ -25,6 +26,7 @@ class UpdateEmailPreferencesByTokenResponse200Categories:
     updates: bool
     requests: bool
     words: bool
+    study: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +40,8 @@ class UpdateEmailPreferencesByTokenResponse200Categories:
 
         words = self.words
 
+        study = self.study
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -47,6 +51,7 @@ class UpdateEmailPreferencesByTokenResponse200Categories:
                 "updates": updates,
                 "requests": requests,
                 "words": words,
+                "study": study,
             }
         )
 
@@ -65,12 +70,15 @@ class UpdateEmailPreferencesByTokenResponse200Categories:
 
         words = _src.pop("words")
 
+        study = _src.pop("study")
+
         update_email_preferences_by_token_response_200_categories = cls(
             recap=recap,
             checkins=checkins,
             updates=updates,
             requests=requests,
             words=words,
+            study=study,
         )
 
         update_email_preferences_by_token_response_200_categories.additional_properties = _src

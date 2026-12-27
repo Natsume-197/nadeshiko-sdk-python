@@ -13,8 +13,9 @@ T = TypeVar("T", bound="UserExportResponseTruncated")
 class UserExportResponseTruncated:
     """Which sections were cut short. The export is assembled and returned as a single JSON
     body, so each section has a ceiling: 50000 activity entries, 5000 reports, 1000
-    collections, 50000 collection segment references in total, and 50000 media affinity
-    rows. A `true` here means more data exists than the response carries.
+    collections, 50000 collection segment references in total, 50000 media affinity rows,
+    and 20000 study cards or the first ones with 100000 answers between them. A `true`
+    here means more data exists than the response carries.
 
         Attributes:
             activity (bool):
@@ -22,6 +23,7 @@ class UserExportResponseTruncated:
             collection_segments (bool):
             reports (bool):
             media_affinity (bool):
+            study (bool):
     """
 
     activity: bool
@@ -29,6 +31,7 @@ class UserExportResponseTruncated:
     collection_segments: bool
     reports: bool
     media_affinity: bool
+    study: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,6 +45,8 @@ class UserExportResponseTruncated:
 
         media_affinity = self.media_affinity
 
+        study = self.study
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -51,6 +56,7 @@ class UserExportResponseTruncated:
                 "collectionSegments": collection_segments,
                 "reports": reports,
                 "mediaAffinity": media_affinity,
+                "study": study,
             }
         )
 
@@ -69,12 +75,15 @@ class UserExportResponseTruncated:
 
         media_affinity = _src.pop("mediaAffinity")
 
+        study = _src.pop("study")
+
         user_export_response_truncated = cls(
             activity=activity,
             collections=collections,
             collection_segments=collection_segments,
             reports=reports,
             media_affinity=media_affinity,
+            study=study,
         )
 
         user_export_response_truncated.additional_properties = _src

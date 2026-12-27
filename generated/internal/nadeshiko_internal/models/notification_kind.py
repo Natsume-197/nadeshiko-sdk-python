@@ -5,6 +5,7 @@ NotificationKind = Literal[
     "report-resolved",
     "request-update",
     "site-announcement",
+    "study-reminder",
     "word-available",
     "word-digest",
 ]
@@ -14,6 +15,7 @@ NOTIFICATION_KIND_VALUES: set[NotificationKind] = {
     "report-resolved",
     "request-update",
     "site-announcement",
+    "study-reminder",
     "word-available",
     "word-digest",
 }

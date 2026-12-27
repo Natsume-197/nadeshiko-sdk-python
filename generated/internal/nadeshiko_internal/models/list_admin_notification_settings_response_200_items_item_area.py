@@ -1,7 +1,7 @@
 from typing import Literal
 
 ListAdminNotificationSettingsResponse200ItemsItemArea = Literal[
-    "community", "lifecycle", "official", "transactional", "words"
+    "community", "lifecycle", "official", "study", "transactional", "words"
 ]
 
 LIST_ADMIN_NOTIFICATION_SETTINGS_RESPONSE_200_ITEMS_ITEM_AREA_VALUES: set[
@@ -10,6 +10,7 @@ LIST_ADMIN_NOTIFICATION_SETTINGS_RESPONSE_200_ITEMS_ITEM_AREA_VALUES: set[
     "community",
     "lifecycle",
     "official",
+    "study",
     "transactional",
     "words",
 }

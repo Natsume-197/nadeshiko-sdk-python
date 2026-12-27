@@ -75,11 +75,13 @@ def sync_detailed(
     """Export all user data
 
      Returns a full JSON export of all user-related data for GDPR data portability.
-    Includes profile, preferences, activity history, collections, and reports.
+    Includes profile, preferences, activity history, collections, reports, and the words
+    the user studies with their history.
 
     The whole export is one JSON body, so each section is capped: 50000 activity entries,
-    5000 reports, 1000 collections, and 50000 collection segment references. The `truncated`
-    object reports which sections, if any, hit their ceiling.
+    5000 reports, 1000 collections, 50000 collection segment references, and 20000 study
+    cards or the first ones with 100000 answers between them. The `truncated` object reports
+    which sections, if any, hit their ceiling.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,11 +107,13 @@ def sync(
     """Export all user data
 
      Returns a full JSON export of all user-related data for GDPR data portability.
-    Includes profile, preferences, activity history, collections, and reports.
+    Includes profile, preferences, activity history, collections, reports, and the words
+    the user studies with their history.
 
     The whole export is one JSON body, so each section is capped: 50000 activity entries,
-    5000 reports, 1000 collections, and 50000 collection segment references. The `truncated`
-    object reports which sections, if any, hit their ceiling.
+    5000 reports, 1000 collections, 50000 collection segment references, and 20000 study
+    cards or the first ones with 100000 answers between them. The `truncated` object reports
+    which sections, if any, hit their ceiling.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,11 +135,13 @@ async def asyncio_detailed(
     """Export all user data
 
      Returns a full JSON export of all user-related data for GDPR data portability.
-    Includes profile, preferences, activity history, collections, and reports.
+    Includes profile, preferences, activity history, collections, reports, and the words
+    the user studies with their history.
 
     The whole export is one JSON body, so each section is capped: 50000 activity entries,
-    5000 reports, 1000 collections, and 50000 collection segment references. The `truncated`
-    object reports which sections, if any, hit their ceiling.
+    5000 reports, 1000 collections, 50000 collection segment references, and 20000 study
+    cards or the first ones with 100000 answers between them. The `truncated` object reports
+    which sections, if any, hit their ceiling.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,11 +165,13 @@ async def asyncio(
     """Export all user data
 
      Returns a full JSON export of all user-related data for GDPR data portability.
-    Includes profile, preferences, activity history, collections, and reports.
+    Includes profile, preferences, activity history, collections, reports, and the words
+    the user studies with their history.
 
     The whole export is one JSON body, so each section is capped: 50000 activity entries,
-    5000 reports, 1000 collections, and 50000 collection segment references. The `truncated`
-    object reports which sections, if any, hit their ceiling.
+    5000 reports, 1000 collections, 50000 collection segment references, and 20000 study
+    cards or the first ones with 100000 answers between them. The `truncated` object reports
+    which sections, if any, hit their ceiling.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

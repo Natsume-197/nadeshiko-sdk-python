@@ -47,6 +47,7 @@ from .admin_email_suppression import AdminEmailSuppression
 from .admin_email_suppression_cause import AdminEmailSuppressionCause
 from .admin_feedback import AdminFeedback
 from .admin_overview import AdminOverview
+from .admin_overview_anki import AdminOverviewAnki
 from .admin_overview_announcement import AdminOverviewAnnouncement
 from .admin_overview_emails import AdminOverviewEmails
 from .admin_overview_feedback import AdminOverviewFeedback
@@ -679,6 +680,16 @@ from .user_export_collection import UserExportCollection
 from .user_export_response import UserExportResponse
 from .user_export_response_media_affinity_item import UserExportResponseMediaAffinityItem
 from .user_export_response_profile import UserExportResponseProfile
+from .user_export_response_study import UserExportResponseStudy
+from .user_export_response_study_anki import UserExportResponseStudyAnki
+from .user_export_response_study_anki_answers_item import UserExportResponseStudyAnkiAnswersItem
+from .user_export_response_study_anki_decks_item import UserExportResponseStudyAnkiDecksItem
+from .user_export_response_study_anki_links_item import UserExportResponseStudyAnkiLinksItem
+from .user_export_response_study_anki_notes_item import UserExportResponseStudyAnkiNotesItem
+from .user_export_response_study_cards_item import UserExportResponseStudyCardsItem
+from .user_export_response_study_decks_item import UserExportResponseStudyDecksItem
+from .user_export_response_study_settings import UserExportResponseStudySettings
+from .user_export_response_study_watched_item import UserExportResponseStudyWatchedItem
 from .user_export_response_truncated import UserExportResponseTruncated
 from .user_me import UserMe
 from .user_me_quota import UserMeQuota
@@ -686,6 +697,7 @@ from .user_me_quota_burst import UserMeQuotaBurst
 from .user_me_quota_tier_type_0 import UserMeQuotaTierType0
 from .user_me_user import UserMeUser
 from .user_preferences import UserPreferences
+from .user_preferences_anki_addon import UserPreferencesAnkiAddon
 from .user_preferences_anki_profiles_item import UserPreferencesAnkiProfilesItem
 from .user_preferences_anki_profiles_item_export_volume import (
     UserPreferencesAnkiProfilesItemExportVolume,
@@ -769,6 +781,7 @@ __all__ = (
     "AdminEmailSuppressionCause",
     "AdminFeedback",
     "AdminOverview",
+    "AdminOverviewAnki",
     "AdminOverviewAnnouncement",
     "AdminOverviewEmails",
     "AdminOverviewFeedback",
@@ -1259,6 +1272,16 @@ __all__ = (
     "UserExportResponse",
     "UserExportResponseMediaAffinityItem",
     "UserExportResponseProfile",
+    "UserExportResponseStudy",
+    "UserExportResponseStudyAnki",
+    "UserExportResponseStudyAnkiAnswersItem",
+    "UserExportResponseStudyAnkiDecksItem",
+    "UserExportResponseStudyAnkiLinksItem",
+    "UserExportResponseStudyAnkiNotesItem",
+    "UserExportResponseStudyCardsItem",
+    "UserExportResponseStudyDecksItem",
+    "UserExportResponseStudySettings",
+    "UserExportResponseStudyWatchedItem",
     "UserExportResponseTruncated",
     "UserMe",
     "UserMeQuota",
@@ -1266,6 +1289,7 @@ __all__ = (
     "UserMeQuotaTierType0",
     "UserMeUser",
     "UserPreferences",
+    "UserPreferencesAnkiAddon",
     "UserPreferencesAnkiProfilesItem",
     "UserPreferencesAnkiProfilesItemExportVolume",
     "UserPreferencesAnkiProfilesItemFieldsItem",

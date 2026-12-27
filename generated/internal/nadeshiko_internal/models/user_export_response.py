@@ -14,6 +14,7 @@ if TYPE_CHECKING:
         UserExportResponseMediaAffinityItem,
     )
     from ..models.user_export_response_profile import UserExportResponseProfile
+    from ..models.user_export_response_study import UserExportResponseStudy
     from ..models.user_export_response_truncated import UserExportResponseTruncated
     from ..models.user_preferences import UserPreferences
 
@@ -29,8 +30,9 @@ class UserExportResponse:
         truncated (UserExportResponseTruncated): Which sections were cut short. The export is assembled and returned as
             a single JSON
             body, so each section has a ceiling: 50000 activity entries, 5000 reports, 1000
-            collections, 50000 collection segment references in total, and 50000 media affinity
-            rows. A `true` here means more data exists than the response carries.
+            collections, 50000 collection segment references in total, 50000 media affinity rows,
+            and 20000 study cards or the first ones with 100000 answers between them. A `true`
+            here means more data exists than the response carries.
         profile (UserExportResponseProfile):
         preferences (UserPreferences):
         activity (list[UserActivity]):
@@ -40,6 +42,17 @@ class UserExportResponse:
             sorting. Stored apart
             from `activity` and governed by its own preference, so it is exported as
             its own section rather than folded into the activity log.
+        study (UserExportResponseStudy): The words the reader studies on the site, in the shape of the backup that the
+            study
+            settings offer: `settings`; `decks`, with where their new words come from; `watched`,
+            the episodes they went over the words of; and `cards`, each with its word, its deck,
+            its dates, the reader's own notes and every answer it has had. Words taken out of the
+            reviews are included, marked `removed`. `anki` has the Ankis the reader linked, the
+            notes on their way there, the decks of theirs that they review on the site, each with
+            the dates of its words, what was done with it each day and the last answers it has in
+            Anki, and the answers they gave to them here. What their cards show is a copy of what
+            they have in Anki and is not repeated. The study routes serve only the site, so the
+            contents are not described field by field here.
     """
 
     truncated: UserExportResponseTruncated
@@ -49,6 +62,7 @@ class UserExportResponse:
     collections: list[UserExportCollection]
     reports: list[Report]
     media_affinity: list[UserExportResponseMediaAffinityItem]
+    study: UserExportResponseStudy
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,6 +92,8 @@ class UserExportResponse:
             media_affinity_item = media_affinity_item_data.to_dict()
             media_affinity.append(media_affinity_item)
 
+        study = self.study.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -89,6 +105,7 @@ class UserExportResponse:
                 "collections": collections,
                 "reports": reports,
                 "mediaAffinity": media_affinity,
+                "study": study,
             }
         )
 
@@ -103,6 +120,7 @@ class UserExportResponse:
             UserExportResponseMediaAffinityItem,  # noqa: PLC0415
         )
         from ..models.user_export_response_profile import UserExportResponseProfile  # noqa: PLC0415
+        from ..models.user_export_response_study import UserExportResponseStudy  # noqa: PLC0415
         from ..models.user_export_response_truncated import UserExportResponseTruncated  # noqa: PLC0415
         from ..models.user_preferences import UserPreferences  # noqa: PLC0415
 
@@ -143,6 +161,8 @@ class UserExportResponse:
 
             media_affinity.append(media_affinity_item)
 
+        study = UserExportResponseStudy.from_dict(_src.pop("study"))
+
         user_export_response = cls(
             truncated=truncated,
             profile=profile,
@@ -151,6 +171,7 @@ class UserExportResponse:
             collections=collections,
             reports=reports,
             media_affinity=media_affinity,
+            study=study,
         )
 
         user_export_response.additional_properties = _src
