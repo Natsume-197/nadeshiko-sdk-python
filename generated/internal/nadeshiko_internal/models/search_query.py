@@ -24,7 +24,7 @@ class SearchQuery:
         match_mode (SearchQueryMatchMode | Unset): How the Japanese text is matched. When omitted, `exactMatch` decides
             between `WORD` and `EXACT`.
             - `WORD` (default): whole words, in surface, dictionary and normalized form, plus EN/ES translations
-            - `EXACT`: the exact phrase, surface form only
+            - `EXACT`: the exact phrase as written, on word boundaries (`交通` does not find `交通事故`)
             - `CONTAINS`: Japanese text that contains each term, either inside one word (`糊` finds `血糊` and `糊付け`) or as a
             phrase across words (so `行っていた` finds the same Japanese sentences as exact mode, and `糊が` matches `糊` followed
             by `が`). Space-separated terms must all match. A `*` at either end of a term is ignored; other wildcards and
