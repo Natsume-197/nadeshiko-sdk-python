@@ -36,6 +36,9 @@ class Token:
             written table lacks would otherwise silently resolve to no tag at all. Empty for punctuation, symbols and
             whitespace, which are nothing to look up. Absent on anything parsed before it was stored.
              Example: verb.
+        w (int | Unset): Id of the dictionary word said here, when the whole sentence was read and it is not the one the
+            spelling suggests. 0 when no dictionary word is said: a name, or a sound cut off. Absent everywhere else.
+             Example: 1373560.
         kind (TokenKind | Unset): How this token was grouped: a plain word, a compound, an inflected form, a counter, a
             function word, a merged grammatical expression, or a symbol.
              Example: inflected.
@@ -58,6 +61,7 @@ class Token:
     p: str
     pos_label: str | Unset = UNSET
     pt: str | Unset = UNSET
+    w: int | Unset = UNSET
     kind: TokenKind | Unset = UNSET
     f: list[TokenFItem] | Unset = UNSET
     inflection: TokenInflection | Unset = UNSET
@@ -80,6 +84,8 @@ class Token:
         pos_label = self.pos_label
 
         pt = self.pt
+
+        w = self.w
 
         kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
@@ -119,6 +125,8 @@ class Token:
             field_dict["posLabel"] = pos_label
         if pt is not UNSET:
             field_dict["pt"] = pt
+        if w is not UNSET:
+            field_dict["w"] = w
         if kind is not UNSET:
             field_dict["kind"] = kind
         if f is not UNSET:
@@ -152,6 +160,8 @@ class Token:
         pos_label = _src.pop("posLabel", UNSET)
 
         pt = _src.pop("pt", UNSET)
+
+        w = _src.pop("w", UNSET)
 
         _kind = _src.pop("kind", UNSET)
         kind: TokenKind | Unset
@@ -194,6 +204,7 @@ class Token:
             p=p,
             pos_label=pos_label,
             pt=pt,
+            w=w,
             kind=kind,
             f=f,
             inflection=inflection,
